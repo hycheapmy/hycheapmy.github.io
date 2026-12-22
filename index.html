@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HYCHEAP Jasa Digital</title>
-<meta name="description" content="Website, konten, spreadsheet, dan bot untuk usaha kecil sampai distributor. Coba contohnya langsung di halaman ini.">
+<meta name="description" content="Website, konten media sosial, spreadsheet, dan bot untuk usaha kecil sampai distributor. Coba contohnya langsung di halaman ini.">
 <meta name="theme-color" content="#06222b">
 <meta property="og:title" content="HYCHEAP Jasa Digital">
 <meta property="og:description" content="Website, konten, spreadsheet, dan bot untuk usahamu. Coba contohnya langsung.">
@@ -46,7 +46,7 @@ header .btn{min-height:44px;padding:6px 20px}
 </style>
 <header><div class="in">
   <a class="logo" href="#atas">HYCHEAP</a>
-  <nav aria-label="Navigasi utama"><a href="#jasa">Jasa</a><a href="#portofolio">Portofolio</a><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a></nav>
+  <nav aria-label="Navigasi utama"><a href="#jasa">Jasa</a><a href="#konten">Konten</a><a href="#contoh">Contoh</a><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a></nav>
   <a class="btn" href="#kontak">Mulai proyek</a>
 </div></header>
 
@@ -167,25 +167,51 @@ td.low{background:#ffd9d4;color:#8a1423;font-weight:700}tfoot td{font-weight:700
 </div></section>
 
 <style>
-#portofolio{background:#2b1040}
-.bit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
-.robot{display:block;width:min(360px,82%);margin:auto;height:auto;filter:drop-shadow(0 0 40px #7bff9b44)}
-.bubble{background:#7bff9b;color:#0d2415;border-radius:18px;padding:18px 22px;margin-bottom:26px;position:relative;font-weight:500;min-height:112px}
-.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;border:8px solid transparent;border-top-color:#7bff9b}
-#portofolio .sub{color:#d6c3e6}
-.line6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:s}
-.line6 button{min-height:62px;padding:10px 16px;text-align:left;border:2px solid #5c3379;border-radius:12px;background:none;font-weight:600}
-.line6 button::before{counter-increment:s;content:counter(s);color:#7bff9b;margin-right:10px}
-.line6 button[aria-pressed=true]{background:#7bff9b;border-color:#7bff9b;color:#0d2415}.line6 button[aria-pressed=true]::before{color:inherit}
-@media(max-width:820px){.bit{grid-template-columns:minmax(0,1fr)}.robot{width:210px}.bit>div:first-child{order:2}}
-@media(max-width:480px){.line6{grid-template-columns:1fr 1fr}}
+#konten{background:#2b1040}#konten .sub,#konten .note{color:#d6c3e6}
+.kon{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kon .seg{margin:28px 0 0}.kon .seg button{background:#45205f}.kon .seg button[aria-pressed=true]{background:var(--neon);color:#1c0710}
+.dapat{margin-top:26px;display:grid;gap:10px}.dapat li{padding-left:30px;position:relative}.dapat li::before{content:"";position:absolute;left:4px;top:7px;width:14px;height:7px;border:solid var(--neon);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.post{width:min(400px,100%);margin:auto;background:#fff;color:#1d1226;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #0007}
+.post .akun{display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;font-size:15px}.post .akun i{width:32px;height:32px;border-radius:50%;background:var(--neon)}
+.rel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rel::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg1);color:var(--fg1)}
+.sl:nth-child(even){--bg1:var(--neon);--fg1:#1c0710}.sl h3{font:400 clamp(36px,10vw,46px)/1.05 "Tilt Neon",sans-serif;overflow-wrap:anywhere}.sl svg{width:100%;height:auto;border-radius:12px;display:block}.sl li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:2px solid color-mix(in srgb,var(--fg1) 22%,transparent);font-size:18px;font-weight:600}
+.sl ol{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:q}.sl ol li{border:0;padding:0;justify-content:start;align-items:center;font-weight:500}.sl ol li::before{counter-increment:q;content:counter(q);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fg1);color:var(--bg1);font-weight:700}
+.sl small{font-size:15px;font-weight:600}
+.geser{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}.geser button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:40px;line-height:.7;color:#1d1226}.geser button:disabled{opacity:.25}.geser span{font-size:14px}
+.post .cap{padding:0 16px 18px;font-size:15px;line-height:1.5}.post :focus-visible{outline-color:#6b3fa0}
+@media(max-width:820px){.kon{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="portofolio"><div class="in bit">
-  <div><p class="bubble" id="kata" aria-live="polite"></p><svg class="robot" id="robot" viewBox="0 0 160 150" shape-rendering="crispEdges" role="img" aria-label="Bitbo, robot pixel ungu dengan wajah layar hijau"></svg></div>
-  <div><h2>Bitbo, tim konten yang isinya program</h2>
-    <p class="sub">Bitbo membuat video pendek dan carousel tentang crypto dan teknologi untuk pemula. Enam program bekerja berurutan, dan saya mengecek hasilnya sebelum tayang. Klik tiap tahap untuk melihat tugasnya.</p>
-    <div class="line6" id="tahap"></div>
-    <p class="note" style="margin-top:22px;color:#d6c3e6">Proyek pribadi, masih dikembangkan. Cara kerja yang sama bisa dipakai untuk katalog produk atau laporan rutin usahamu.</p></div>
+<section id="konten"><div class="in kon">
+  <div><h2>Konten media sosial, tinggal kamu unggah</h2>
+    <p class="sub">Saya buatkan carousel untuk Instagram atau TikTok, lengkap dengan caption. Contoh di sini memakai nama usahamu.</p>
+    <div class="seg" id="tema" role="group" aria-label="Gaya desain"></div>
+    <ul class="dapat"><li>Naskah, desain, dan caption</li><li>Warna, logo, dan foto produkmu sendiri</li><li>Kamu setujui dulu sebelum diunggah</li></ul>
+    <p style="margin-top:28px"><a class="btn" href="#kontak" id="mauKonten">Pesan konten</a></p>
+    <p class="note" style="margin-top:16px">Bisa dipesan terpisah, tanpa membuat website.</p></div>
+  <div class="post"><div class="akun"><i></i><span id="akun"></span></div>
+    <div class="rel" id="rel" tabindex="0" role="group" aria-label="Contoh carousel, 4 slide"></div>
+    <div class="geser"><button type="button" id="mundur" aria-label="Slide sebelumnya">&#8249;</button><span id="ke" aria-live="polite">1 dari 4</span><button type="button" id="maju" aria-label="Slide berikutnya">&#8250;</button></div>
+    <p class="cap" id="cap"></p></div>
+</div></section>
+
+<style>
+#contoh{background:#0d4350}
+.buku{background:#fffaf2;color:#1b2b30;border-radius:18px;overflow:hidden;margin-top:40px}
+.lembar{display:flex;gap:4px;overflow-x:auto;background:#e6dcc8;padding:10px 12px 0}.lembar button{flex:none;min-height:46px;padding:8px 20px;border:0;border-radius:12px 12px 0 0;background:none;color:#4d4636;font-weight:600}.lembar button[aria-selected=true]{background:#fffaf2;color:#0e3843}
+.isi{padding:clamp(16px,3vw,32px);min-height:470px}.buku :focus-visible{outline-color:#0e6e7e}
+.angka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 26px}.angka b{display:block;font-size:clamp(20px,2.7vw,31px);line-height:1.2;font-variant-numeric:tabular-nums}.angka span{color:#5b6b6f;font-size:15px}
+.batang{display:flex;align-items:flex-end;gap:3px;height:170px;margin:30px 0 6px;border-bottom:2px solid #1b2b30}.batang button{flex:1;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end}.batang i{display:block;width:100%;background:#0e6e7e;border-radius:4px 4px 0 0}.batang button:hover i{background:#e0823d}.batang [aria-pressed=true] i{background:#d9632a}
+.kaki{display:flex;justify-content:space-between;font-size:14px;color:#5b6b6f}.buku h3{margin:28px 0 10px}.buku table{border-radius:0;font-size:16px}
+.gulung{overflow:auto;max-height:430px}.gulung th{position:sticky;top:0}.st{display:inline-block;padding:2px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#d8f0df;color:#1b6b3a}.st.Restok{background:#ffe3b8;color:#8a4b00}.st.Habis{background:#fbd5d3;color:#9c1c16}
+.bawah{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:26px}
+@media(max-width:700px){.angka{grid-template-columns:1fr 1fr}.batang{gap:2px}.hp{display:none}}
+</style>
+<section id="contoh"><div class="in">
+  <h2>Contoh: stok dan penjualan warung</h2>
+  <p class="sub">Pemilik toko cukup mencatat penjualan. Sisa stok, laba kotor, dan daftar belanja terhitung sendiri. Klik satu batang untuk melihat penjualan hari itu.</p>
+  <div class="buku"><div class="lembar" role="tablist" aria-label="Tab spreadsheet" id="lembar"></div><div class="isi" id="isiBuku" role="tabpanel"></div></div>
+  <div class="bawah"><a class="btn" href="contoh/stok-penjualan-warung.xlsx" download>Unduh contoh Excel</a><span class="note">Warung Kita adalah toko karangan. Semua datanya hanya contoh.</span></div>
 </div></section>
 
 <style>
@@ -276,7 +302,7 @@ const J = {
 };
 const JASA = [
   { k: "web", n: "Website", d: "Satu halaman yang rapi di HP dan komputer.", ya: ["Desain sesuai warna usahamu", "Bagian produk, lokasi, dan kontak", "Revisi sesuai kesepakatan"], no: ["Domain dan hosting", "Pembayaran online"] },
-  { k: "tulis", n: "Artikel dan konten", d: "Deskripsi produk, caption, dan artikel blog.", ya: ["Gaya bahasa sesuai pembeli", "Deskripsi, caption, atau artikel", "Revisi setelah draf pertama"], no: ["Janji peringkat Google", "Saran investasi"] },
+  { k: "tulis", n: "Artikel dan tulisan", d: "Deskripsi produk, artikel blog, dan profil usaha.", ya: ["Gaya bahasa sesuai pembeli", "Deskripsi, artikel, atau profil usaha", "Revisi setelah draf pertama"], no: ["Janji peringkat Google", "Saran investasi"] },
   { k: "sheet", n: "Spreadsheet dan tracker", d: "Stok, penjualan, dan laporan yang menghitung sendiri.", ya: ["Rumus dan peringatan otomatis", "Stok, keuangan, atau kunjungan sales", "Panduan pakai singkat"], no: ["Aplikasi dengan login", "Input data harian"] },
   { k: "bot", n: "Bot dan automasi", d: "Balas pertanyaan, catat pesanan, kirim rekap.", ya: ["Bot Telegram sesuai kebutuhan", "Laporan otomatis terjadwal", "Panduan memasang"], no: ["Biaya server dan API", "Kirim pesan massal"] }
 ];
@@ -285,13 +311,14 @@ const GAYA = {
   Resmi: (n, p) => `${n} menyediakan ${p} dengan mutu yang terjaga dan harga yang jelas. Kami siap melayani pesanan perorangan maupun dalam jumlah besar.`,
   Promo: (n, p) => `Khusus minggu ini, pesan ${p} di ${n} lebih hemat. Simpan pesan ini dan tunjukkan saat datang. Berlaku selama persediaan ada.`
 };
-const TAHAP = [
-  ["Riset", "Aku kumpulkan harga pasar dan berita teknologi terbaru dari sumbernya."], ["Penulis", "Aku ubah satu berita jadi naskah lima adegan dengan bahasa yang gampang dipahami."],
-  ["Penilai", "Aku beri nilai enam aspek naskah. Kalau kurang, naskahnya direvisi, paling banyak dua kali."], ["Produksi", "Aku carikan klip video yang cocok dengan isi tiap adegan."],
-  ["Suara", "Aku bacakan naskahnya jadi narasi bahasa Indonesia."], ["Editor", "Aku gabungkan klip, suara, dan teks jadi satu video siap dicek."]
-];
+const HOOK = {
+  warung: ["Belum makan siang?", "Menu yang selalu dicari"], kafe: ["Cari tempat ngopi yang betah?", "Mulai dari tiga ini"],
+  laundry: ["Baju sudah menumpuk?", "Harga jelas di awal"], distributor: ["Stok tokomu menipis?", "Harga per karton"]
+};
+const TEMA = { Neon: ["#06222b", "#ffffff"], Hangat: ["#ffd890", "#3a1c08"], Bersih: ["#f6f3ee", "#14343d"] };
+const DATA = {"b":[["Beras 5 kg",20,"Aman",0,"karung",20,6],["Minyak goreng 1 L",34,"Aman",0,"botol",30,10],["Gula pasir 1 kg",14,"Aman",0,"bungkus",25,8],["Telur ayam",40,"Aman",0,"kg",30,10],["Mi instan goreng",85,"Aman",0,"bungkus",120,40],["Mi instan kuah",54,"Aman",0,"bungkus",100,40],["Kopi saset",72,"Restok",88,"saset",105,80],["Teh celup",0,"Habis",12,"kotak",6,6],["Air mineral 600 ml",36,"Aman",0,"botol",72,24],["Sabun mandi",15,"Aman",0,"batang",24,8],["Deterjen 800 g",5,"Restok",5,"bungkus",15,5],["Gas 3 kg",16,"Aman",0,"tabung",6,4],["Rokok kretek",46,"Aman",0,"bungkus",40,15],["Susu kental manis",14,"Aman",0,"kaleng",20,6]],"p":[[1,1,3,"QRIS",57000,7500],[1,3,3,"Tunai",90000,12000],[1,5,2,"QRIS",7000,1600],[1,8,3,"Tunai",12000,5100],[1,10,1,"QRIS",18500,3500],[1,11,1,"QRIS",22000,3000],[1,13,2,"Tunai",28000,5000],[2,4,4,"Tunai",14000,2800],[2,6,9,"Tunai",18000,7200],[2,8,3,"QRIS",12000,5100],[2,9,1,"Tunai",5000,1500],[2,13,1,"Tunai",14000,2500],[3,1,2,"QRIS",38000,5000],[3,2,1,"QRIS",18000,2500],[3,4,6,"Tunai",21000,4200],[3,6,8,"Transfer",16000,6400],[3,9,1,"Tunai",5000,1500],[3,10,2,"Tunai",37000,7000],[4,0,1,"Tunai",75000,7000],[4,3,1,"QRIS",30000,4000],[4,4,8,"QRIS",28000,5600],[4,8,6,"Tunai",24000,10200],[4,13,1,"Tunai",14000,2500],[5,0,1,"Tunai",75000,7000],[5,2,1,"Tunai",18000,2500],[5,3,3,"Transfer",90000,12000],[5,4,6,"QRIS",21000,4200],[5,5,5,"Tunai",17500,4000],[5,6,14,"Tunai",28000,11200],[5,7,1,"Transfer",8000,2000],[5,8,3,"Tunai",12000,5100],[5,11,2,"Tunai",44000,6000],[6,0,1,"Tunai",75000,7000],[6,1,1,"QRIS",19000,2500],[6,3,2,"QRIS",60000,8000],[6,4,5,"Tunai",17500,3500],[6,5,2,"Tunai",7000,1600],[6,6,10,"QRIS",20000,8000],[6,7,1,"Tunai",8000,2000],[6,11,1,"Tunai",22000,3000],[6,12,3,"Tunai",78000,7500],[7,1,2,"Transfer",38000,5000],[7,4,3,"QRIS",10500,2100],[7,5,6,"Tunai",21000,4800],[7,8,8,"Tunai",32000,13600],[7,10,1,"QRIS",18500,3500],[7,12,1,"Tunai",26000,2500],[8,0,1,"Tunai",75000,7000],[8,1,1,"Transfer",19000,2500],[8,5,2,"Tunai",7000,1600],[8,6,14,"QRIS",28000,11200],[8,8,6,"Tunai",24000,10200],[8,12,1,"Tunai",26000,2500],[8,13,1,"QRIS",14000,2500],[9,3,1,"Tunai",30000,4000],[9,4,8,"Tunai",28000,5600],[9,5,3,"Tunai",10500,2400],[9,6,5,"QRIS",10000,4000],[9,8,5,"QRIS",20000,8500],[10,4,3,"Tunai",10500,2100],[10,5,6,"Tunai",21000,4800],[10,6,9,"Tunai",18000,7200],[10,8,5,"QRIS",20000,8500],[10,12,1,"QRIS",26000,2500],[11,2,2,"Transfer",36000,5000],[11,3,3,"Tunai",90000,12000],[11,5,5,"Tunai",17500,4000],[11,9,1,"QRIS",5000,1500],[11,10,1,"Tunai",18500,3500],[12,1,2,"Tunai",41000,6000],[12,2,1,"Tunai",18000,2500],[12,4,8,"Tunai",28000,5600],[12,6,15,"Transfer",30000,12000],[12,7,1,"QRIS",8000,2000],[12,8,8,"Transfer",32000,13600],[12,9,1,"Tunai",5000,1500],[12,10,2,"Transfer",37000,7000],[12,12,3,"Tunai",78000,7500],[13,0,1,"Tunai",75000,7000],[13,1,1,"Tunai",20500,3000],[13,4,8,"QRIS",28000,5600],[13,5,3,"Tunai",10500,2400],[13,6,13,"Transfer",26000,10400],[13,9,2,"Transfer",10000,3000],[13,10,2,"Tunai",37000,7000],[13,11,1,"QRIS",22000,3000],[13,12,4,"Tunai",104000,10000],[14,3,3,"Tunai",90000,12000],[14,4,10,"Tunai",35000,7000],[14,6,8,"Tunai",16000,6400],[14,8,3,"QRIS",12000,5100],[14,11,1,"Tunai",22000,3000],[15,2,2,"Tunai",36000,5000],[15,3,2,"Transfer",60000,8000],[15,5,5,"Tunai",17500,4000],[15,8,4,"Tunai",16000,6800],[15,12,1,"Transfer",26000,2500],[16,0,2,"QRIS",149000,13000],[16,3,3,"Tunai",90000,12000],[16,4,9,"Tunai",31500,6300],[16,8,6,"QRIS",24000,10200],[17,2,1,"Transfer",18000,2500],[17,3,3,"QRIS",90000,12000],[17,7,1,"Tunai",8000,2000],[17,8,5,"QRIS",20000,8500],[17,11,1,"Tunai",22000,3000],[18,2,1,"Tunai",18000,2500],[18,4,8,"Transfer",28000,5600],[18,6,10,"Tunai",20000,8000],[18,8,7,"QRIS",28000,11900],[18,11,2,"Tunai",44000,6000],[18,12,2,"QRIS",52000,5000],[19,0,1,"Tunai",75000,7000],[19,2,2,"Tunai",36000,5000],[19,3,1,"Tunai",30000,4000],[19,4,10,"Tunai",35000,7000],[19,5,4,"Tunai",14000,3200],[19,7,1,"Tunai",8000,2000],[19,8,8,"Tunai",32000,13600],[19,9,1,"Tunai",5000,1500],[19,12,4,"Tunai",104000,10000],[20,1,2,"Transfer",41000,6000],[20,3,3,"QRIS",90000,12000],[20,4,5,"QRIS",17500,3500],[20,6,11,"Tunai",22000,8800],[20,7,1,"QRIS",8000,2000],[20,9,2,"QRIS",10000,3000],[20,10,1,"Tunai",18500,3500],[20,11,1,"Tunai",22000,3000],[20,12,3,"Tunai",78000,7500],[21,0,2,"Tunai",149000,13000],[21,1,3,"Tunai",61500,9000],[21,4,10,"QRIS",35000,7000],[21,12,1,"QRIS",26000,2500],[21,13,1,"Tunai",14000,2500],[22,1,3,"Tunai",61500,9000],[22,4,4,"Tunai",14000,2800],[22,5,2,"Tunai",7000,1600],[22,6,7,"Tunai",14000,5600],[22,8,4,"QRIS",16000,6800]]};
 
-const S = { jenis: "warung", jasa: "web", gaya: "Santai", tahap: 0, butuh: new Set(["Website"]) };
+const S = { jenis: "warung", jasa: "web", gaya: "Santai", tema: "Neon", lembar: "Ringkasan", hari: 0, butuh: new Set(["Website"]) };
 let jual = {}, obrol = [], timer;
 const nama = () => $("nama").value.trim() || J[S.jenis].contoh;
 
@@ -364,16 +391,46 @@ const ganti = k => { S.jasa = k; tabs(true); demo(); };
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) ganti(b.dataset.k); };
 $("tabs").onkeydown = e => { const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!s) return; e.preventDefault(); ganti(JASA[(JASA.findIndex(x => x.k === S.jasa) + s + 4) % 4].k); };
 
-/* Bitbo */
-const PIX = [
-  ".......gg.......", ".......pp.......", "...pppppppppp...", "..pPPPPPPPPPPp..", "..pPkkkkkkkkPp..", ".ppPkgkkkkgkPpp.", ".ppPkgkkkkgkPpp.", "..pPkkkkkkkkPp..",
-  "..pPkkMMMMkkPp..", "..pPPPPPPPPPPp..", "...pppppppppp...", "....PPPPPPPP....", ".pp.PPgPPgPP.pp.", ".pp.PPPPPPPP.pp.", "....pp....pp...."];
-function robot() {
-  const w = { p: "#8a4dff", P: "#a878ff", k: "#0c1a14", g: "#7bff9b", M: S.tahap % 2 ? "#7bff9b" : "#0c1a14" };
-  let s = PIX.map((r, y) => [...r].map((c, x) => w[c] ? `<path d="M${x * 10} ${y * 10}h10v10h-10z" fill="${w[c]}"/>` : "").join("")).join("");
-  if (!(S.tahap % 2)) s += '<path d="M60 70h10v10h-10zM90 70h10v10h-10zM70 80h20v10h-20z" fill="#7bff9b"/>';
-  $("robot").innerHTML = s; $("kata").textContent = TAHAP[S.tahap][1];
+/* Carousel konten */
+function konten() {
+  const j = J[S.jenis], n = esc(nama()), h = HOOK[S.jenis], b = j.b, [bg, fg] = TEMA[S.tema], rel = $("rel"), x = rel.scrollLeft;
+  rel.style.setProperty("--bg1", bg); rel.style.setProperty("--fg1", fg);
+  rel.innerHTML = [
+    `<h3>${h[0]}</h3><svg viewBox="131 334 264 126" aria-hidden="true"><path d="M128 330h270v132H128z" fill="#f3b765"/>${j.isi}</svg><small>${n}</small>`,
+    `<h3>${h[1]}</h3><ul>${b.slice(0, 3).map(v => `<li><span>${v[0]}</span><span>${rp(v[1])}</span></li>`).join("")}</ul><small>${n}</small>`,
+    `<h3>Pesannya gampang</h3><ol><li>Kirim pesan ke kami</li><li>Sebut pesanan dan alamat</li><li>Tunggu, kami siapkan</li></ol><small>${n}</small>`,
+    `<h3>${j.kata}</h3><p style="font-size:19px">Buka setiap hari<br><b>${j.jam}</b></p><small>Simpan dulu, pesan nanti di ${n}</small>`
+  ].map(v => `<div class="sl">${v}</div>`).join("");
+  rel.scrollLeft = x;
+  $("akun").textContent = nama().toLowerCase().replace(/[^a-z0-9]+/g, "") || "usahamu";
+  $("cap").textContent = `${h[0]} ${nama()} buka ${j.jam}. ${b[0][0]} mulai ${rp(b[0][1])}. Chat kami untuk pesan.`;
 }
+const slide = () => Math.round($("rel").scrollLeft / $("rel").clientWidth) || 0;
+const nomor = () => { const i = slide(); $("ke").textContent = `${i + 1} dari 4`; $("mundur").disabled = i === 0; $("maju").disabled = i === 3; };
+const geser = d => $("rel").scrollTo({ left: Math.max(0, Math.min(3, slide() + d)) * $("rel").clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+$("mundur").onclick = () => geser(-1); $("maju").onclick = () => geser(1); $("rel").onscroll = nomor;
+$("rel").onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); geser(d); } };
+
+/* Contoh spreadsheet */
+const tabel = (kepala, baris, hp = []) => `<table><thead><tr>${kepala.map((k, i) => `<th${hp.includes(i) ? ' class="hp"' : ""}>${k}</th>`).join("")}</tr></thead><tbody>${baris.map(b => `<tr>${b.map((c, i) => `<td${hp.includes(i) ? ' class="hp"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+function buku() {
+  const { b, p } = DATA, jml = (a, i) => a.reduce((t, x) => t + x[i], 0), T = ["Ringkasan", "Penjualan", "Barang"];
+  $("lembar").innerHTML = T.map(t => `<button type="button" role="tab" id="lb-${t}" aria-controls="isiBuku" tabindex="${t === S.lembar ? 0 : -1}" aria-selected="${t === S.lembar}" data-t="${t}">${t}</button>`).join("");
+  $("isiBuku").setAttribute("aria-labelledby", "lb-" + S.lembar);
+  const el = $("isiBuku"), st = v => `<span class="st ${v}">${v}</span>`;
+  if (S.lembar === "Penjualan") el.innerHTML = `<div class="gulung" tabindex="0" aria-label="Daftar penjualan">${tabel(["Barang", "Tanggal", "Jumlah", "Cara bayar", "Total"], p.map(x => [b[x[1]][0], x[0] + " Des", x[2], x[3], rp(x[4])]), [3])}</div>`;
+  else if (S.lembar === "Barang") el.innerHTML = `<div class="gulung" tabindex="0" aria-label="Daftar barang">${tabel(["Barang", "Sisa", "Status", "Batas minimum", "Saran beli"], b.map(x => [x[0], x[1], st(x[2]), x[6], x[3] || "-"]), [3])}</div>`;
+  else {
+    const per = Array.from({ length: 22 }, (_, i) => jml(p.filter(x => x[0] === i + 1), 4)), mak = Math.max(...per), h = S.hari, q = h ? p.filter(x => x[0] === h) : p;
+    el.innerHTML = `<div class="angka"><div><b>${rp(jml(q, 4))}</b><span>Omzet ${h ? h + " Desember" : "1 sampai 22 Desember"}</span></div><div><b>${rp(jml(q, 5))}</b><span>Laba kotor</span></div><div><b>${q.length}</b><span>Baris penjualan</span></div><div><b>${b.filter(x => x[3]).length} barang</b><span>Perlu dibeli lagi</span></div></div>
+      <div class="batang" id="batang">${per.map((v, i) => `<button type="button" data-h="${i + 1}" aria-pressed="${h === i + 1}" aria-label="${i + 1} Desember, omzet ${rp(v)}"><i style="height:${v / mak * 100}%"></i></button>`).join("")}</div><div class="kaki"><span>1 Des</span><span>Omzet per hari</span><span>22 Des</span></div>
+      <h3>${h ? `Penjualan ${h} Desember` : "Barang yang harus dibeli"}</h3>${h ? tabel(["Barang", "Jumlah", "Cara bayar", "Total"], q.map(x => [b[x[1]][0], x[2], x[3], rp(x[4])]), [2]) : tabel(["Barang", "Sisa", "Status", "Saran beli"], b.filter(x => x[3]).map(x => [x[0], x[1], st(x[2]), x[3]]))}`;
+    $("batang").onclick = e => { const k = e.target.closest("button"); if (!k) return; const v = +k.dataset.h; S.hari = S.hari === v ? 0 : v; buku(); $("batang").children[v - 1].focus({ preventScroll: true }); };
+  }
+}
+const bukaLembar = t => { S.lembar = t; buku(); $("lb-" + t).focus({ preventScroll: true }); };
+$("lembar").onclick = e => { const k = e.target.closest("button"); if (k) bukaLembar(k.dataset.t); };
+$("lembar").onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: 2 }[e.key]; if (d) { e.preventDefault(); const T = ["Ringkasan", "Penjualan", "Barang"]; bukaLembar(T[(T.indexOf(S.lembar) + d) % 3]); } };
 
 /* Pesan */
 function surat() {
@@ -395,13 +452,15 @@ $("salin").onclick = async () => {
   catch { getSelection().selectAllChildren($("surat")); $("info").textContent = "Teksnya sudah dipilih, tinggal salin."; }
 };
 
-pilihan($("jenis"), Object.entries(J).map(([k, j]) => [k, j.n]), v => v === S.jenis, v => { S.jenis = v; neon(true); demo(); surat(); });
-pilihan($("tahap"), TAHAP.map((t, i) => [i, t[0]]), v => +v === S.tahap, v => { S.tahap = +v; robot(); });
-pilihan($("butuh"), JASA.map(x => [x.n, x.n]), v => S.butuh.has(v), v => { S.butuh.has(v) ? S.butuh.delete(v) : S.butuh.add(v); surat(); });
-$("nama").oninput = () => { neon(); demo(); surat(); };
+pilihan($("jenis"), Object.entries(J).map(([k, j]) => [k, j.n]), v => v === S.jenis, v => { S.jenis = v; neon(true); demo(); konten(); surat(); });
+pilihan($("tema"), Object.keys(TEMA).map(t => [t, t]), v => v === S.tema, v => { S.tema = v; konten(); });
+const pilihButuh = () => pilihan($("butuh"), [...JASA.map(x => x.n), "Konten media sosial"].map(x => [x, x]), v => S.butuh.has(v), v => { S.butuh.has(v) ? S.butuh.delete(v) : S.butuh.add(v); surat(); });
+pilihButuh();
+$("mauKonten").onclick = () => { S.butuh.clear(); S.butuh.add("Konten media sosial"); pilihButuh(); surat(); };
+$("nama").oninput = () => { neon(); demo(); konten(); surat(); };
 $("nama").onchange = () => neon(true);
 $("form").oninput = surat; $("form").onsubmit = e => e.preventDefault();
-tabs(); neon(true); demo(); robot(); surat();
+tabs(); neon(true); demo(); konten(); nomor(); buku(); surat();
 document.fonts?.ready.then(() => neon());
 }
 </script>
