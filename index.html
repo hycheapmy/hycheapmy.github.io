@@ -4,465 +4,406 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HYCHEAP Jasa Digital</title>
+<meta name="description" content="Website, konten, spreadsheet, dan bot untuk usaha kecil sampai distributor. Coba contohnya langsung di halaman ini.">
+<meta name="theme-color" content="#06222b">
+<meta property="og:title" content="HYCHEAP Jasa Digital">
+<meta property="og:description" content="Website, konten, spreadsheet, dan bot untuk usahamu. Coba contohnya langsung.">
+<meta property="og:url" content="https://hycheapmy.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306222b'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' stroke='%23ff6b7f' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: empat halaman dalam satu file, berpindah lewat hash (#jasa, #cara-kerja, #tentang, #kontak). Kolom 1080px, grid tipis, panel gaya terminal. */
-:root {
-  --bg: #060908;
-  --panel: #0c1210;
-  --line: #1a2622;
-  --text: #e8f2ee;
-  --muted: #8ea39b;
-  --green: #2ee6a6;
-  --green-dim: #0f3d2f;
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: -1px -1px;
-}
-body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(ellipse at 20% 0%, transparent 0%, var(--bg) 70%); pointer-events: none; z-index: 0; }
-.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
-
-header.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.logo { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.04em; font-size: 20px; text-decoration: none; }
-.logo span { color: var(--green); }
-nav.links { display: flex; gap: 6px; flex-wrap: wrap; }
-nav.links a { text-decoration: none; color: var(--muted); font-size: 15px; padding: 7px 14px; border-radius: 8px; border: 1px solid transparent; }
-nav.links a:hover { color: var(--text); }
-nav.links a[aria-current="page"] { color: var(--green); border-color: var(--green-dim); background: rgba(46,230,166,0.06); }
-
-.page { display: none; padding-bottom: 40px; }
-.page.on { display: block; }
-
-.hero { padding: 56px 0 56px; }
-.chip { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--green); border: 1px solid var(--green-dim); background: rgba(46,230,166,0.06); padding: 6px 14px; border-radius: 999px; }
-.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); display: inline-block; }
-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 6.5vw, 68px); line-height: 1.06; letter-spacing: -0.02em; margin: 22px 0 20px; text-wrap: balance; max-width: 16ch; }
-h1.sm { font-size: clamp(32px, 5.5vw, 52px); max-width: 20ch; }
-h1 em { font-style: normal; color: var(--green); }
-.lead { max-width: 58ch; color: var(--muted); font-size: 19px; margin: 0 0 30px; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 16px; padding: 13px 24px; border-radius: 10px; border: 1px solid var(--green); background: var(--green); color: #031510; transition: transform .15s, box-shadow .15s; cursor: pointer; font-family: var(--font-body); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,230,166,0.25); }
-.btn.ghost { background: transparent; color: var(--green); }
-
-.pagehead { padding: 48px 0 8px; }
-section { padding: 40px 0; border-top: 1px solid var(--line); }
-section.first { border-top: 0; padding-top: 8px; }
-.eyebrow { font-family: var(--font-mono); color: var(--green); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
-h2 { font-family: var(--font-display); font-size: clamp(24px, 3.6vw, 34px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; letter-spacing: -0.01em; }
-h3 { font-family: var(--font-display); font-size: 19px; margin: 0 0 8px; }
-.sub { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
-
-.stack { display: grid; gap: 16px; }
-.svc { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; transition: border-color .2s; }
-.svc:hover { border-color: var(--green-dim); }
-.ico { width: 44px; height: 44px; color: var(--green); }
-.svc p { color: var(--muted); margin: 0 0 14px; }
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-.cols h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); margin: 0 0 8px; font-weight: 600; }
-ul.dots { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15.5px; color: var(--text); }
-ul.dots li { padding-left: 18px; position: relative; }
-ul.dots li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 2px; background: var(--green); }
-ul.dots.no li::before { background: #ff7a7a; }
-
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-.card p { color: var(--muted); margin: 0; font-size: 16px; }
-.num { font-family: var(--font-mono); color: var(--green); border: 1px solid var(--green-dim); border-radius: 8px; width: 38px; height: 38px; display: grid; place-items: center; font-weight: 600; margin-bottom: 14px; }
-
-.work { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-.panel-head b { color: var(--green); font-weight: 600; }
-.panel-body { padding: 18px; }
-.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
-.form input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: var(--font-mono); font-size: 15px; }
-.form input:focus { border-color: var(--green); outline: none; }
-.out { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 8px; font-family: var(--font-mono); font-size: 14px; }
-.out div { display: flex; justify-content: space-between; gap: 12px; }
-.out span { color: var(--muted); }
-.out strong { color: var(--green); font-weight: 600; text-align: right; }
-.out .warn { color: #ffb86b; }
-.note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
-.sheet-wrap { overflow-x: auto; }
-table.sheet { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; }
-.sheet th, .sheet td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.sheet th:first-child, .sheet td:first-child { text-align: left; }
-.sheet th { color: var(--muted); font-weight: 400; }
-.pos { color: var(--green); }
-.neg { color: #ff7a7a; }
-.sample p { margin: 0 0 12px; color: var(--text); font-size: 16px; }
-.sample p:last-child { margin-bottom: 0; }
-
-.prose { display: grid; gap: 16px; max-width: 66ch; }
-.prose p { margin: 0; color: var(--muted); }
-.prose strong { color: var(--text); font-weight: 500; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.fact { border-left: 2px solid var(--green); padding: 2px 0 2px 16px; }
-.fact b { display: block; font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
-.fact span { color: var(--muted); font-size: 15.5px; }
-
-.contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-.contact-empty { font-family: var(--font-mono); font-size: 14px; color: var(--muted); border: 1px dashed var(--green-dim); border-radius: 10px; padding: 14px 18px; display: inline-block; }
-pre.brief { margin: 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 14px; color: var(--text); line-height: 1.7; }
-.copied { font-family: var(--font-mono); font-size: 13px; color: var(--green); margin-left: 8px; }
-
-footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); }
-
-@media (max-width: 560px) { .form { grid-template-columns: 1fr; } .svc { grid-template-columns: 1fr; } .hero { padding-top: 32px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* Ruko malam hari: petrol sebagai langit, neon hanya untuk papan nama dan tombol. --neon berganti sesuai jenis usaha. */
+:root{--night:#06222b;--deep:#041a21;--wall:#0e3843;--line:#1d4c58;--ink:#eef7f5;--soft:#a9c6c9;--lamp:#ffd890;--neon:#ff6b7f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Tilt Neon","Albert Sans",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.3vw,66px)}h2{font-size:clamp(30px,4vw,48px)}h3{font-size:20px;line-height:1.3;margin:0}
+p{margin:0}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+.in{max-width:1200px;margin:auto;padding:0 20px}
+section{padding:clamp(64px,9vw,112px) 0}
+.sub{color:var(--soft);max-width:60ch;margin-top:14px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 26px;border:0;border-radius:999px;background:var(--neon);color:#1c0710;font-weight:700;text-decoration:none;transition:background .3s,box-shadow .3s}
+.btn:hover{box-shadow:0 0 34px color-mix(in srgb,var(--neon) 55%,transparent)}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.line:hover{box-shadow:inset 0 0 0 2px var(--neon)}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="nav">
-    <a class="logo" href="#jasa">HY<span>CHEAP</span></a>
-    <nav class="links" aria-label="Navigasi utama">
-      <a href="#jasa" data-nav="jasa">Jasa</a>
-      <a href="#cara-kerja" data-nav="cara-kerja">Cara kerja</a>
-      <a href="#tentang" data-nav="tentang">Tentang</a>
-      <a href="#kontak" data-nav="kontak">Kontak</a>
-    </nav>
-  </header>
+<style>
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px)}
+header .in{display:flex;align-items:center;gap:26px;min-height:66px}
+.logo{font:400 25px "Tilt Neon",sans-serif;text-decoration:none;color:var(--neon);text-shadow:0 0 18px color-mix(in srgb,var(--neon) 70%,transparent);margin-right:auto;transition:color .3s}
+header nav{display:flex;gap:24px}header nav a{text-decoration:none;color:var(--soft);padding:10px 0}header nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;padding:6px 20px}
+@media(max-width:820px){header nav{display:none}}
+</style>
+<header><div class="in">
+  <a class="logo" href="#atas">HYCHEAP</a>
+  <nav aria-label="Navigasi utama"><a href="#jasa">Jasa</a><a href="#portofolio">Portofolio</a><a href="#cara-kerja">Cara kerja</a><a href="#tanya">Tanya jawab</a></nav>
+  <a class="btn" href="#kontak">Mulai proyek</a>
+</div></header>
 
-  <main>
+<main id="atas">
+<style>
+.hero{padding:0;background:linear-gradient(var(--night),#0a313c 48%,var(--deep) 86%);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;column-gap:44px}
+.hero .say{padding-top:clamp(36px,6vw,84px)}
+.hero .say p{color:var(--soft);font-size:19px;margin-top:18px;max-width:36ch}
+.say,.try{position:relative;z-index:1}
+.scene{grid-column:2;grid-row:1/3;align-self:end;display:block;width:100%;height:auto;overflow:visible}
+.try{padding:30px 0 56px;align-self:start}
+.try label{display:block;font-weight:600;margin-bottom:8px}
+.try input{width:100%;max-width:440px;min-height:56px;padding:8px 20px;border:2px solid var(--line);border-radius:14px;background:var(--deep);font-size:20px}
+.try input:focus{border-color:var(--neon);outline:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.pick button{min-height:44px;padding:6px 18px;border:2px solid var(--line);border-radius:999px;background:none}
+.pick button[aria-pressed=true]{border-color:var(--neon);background:color-mix(in srgb,var(--neon) 18%,transparent)}
+.tube{fill:none;stroke:var(--neon);transition:stroke .3s}.lit{fill:var(--neon);transition:fill .3s}
+#sign{font-family:"Tilt Neon",sans-serif;fill:#fff;stroke:var(--neon);stroke-width:3;paint-order:stroke;filter:url(#glow)}
+.on #sign,.on .tube{animation:nyala .7s steps(1)}
+@keyframes nyala{0%{opacity:.15}18%{opacity:1}26%{opacity:.2}44%{opacity:1}52%{opacity:.45}62%{opacity:1}}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.scene{grid-column:1;grid-row:2;margin-top:18px}.try{padding-top:22px}}
+</style>
+<section class="hero" aria-label="Pembuka"><div class="in">
+  <div class="say"><h1>Usahamu tutup jam sembilan. Webnya tidak.</h1>
+  <p>Saya buatkan website, konten, spreadsheet, dan bot yang tetap melayani pelanggan saat kamu istirahat.</p></div>
+  <svg class="scene" id="scene" viewBox="0 0 640 590" role="img" aria-label="Ruko di malam hari dengan papan neon bertuliskan nama usahamu">
+    <defs>
+      <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="c"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="blur" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="wet" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7 3"/></filter>
+      <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3a8"/><stop offset="1" stop-color="#e79a4c"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#164957"/><stop offset="1" stop-color="#0f3a46"/></linearGradient>
+      <pattern id="aw" width="42" height="40" patternUnits="userSpaceOnUse" x="116"><rect width="21" height="40" fill="#f3ead8"/><rect x="21" width="21" height="40" class="lit"/></pattern>
+    </defs>
+    <mask id="pudar" maskUnits="userSpaceOnUse" x="-900" y="-200" width="2400" height="900"><linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="-60" x2="104"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><path d="M-900-200H1500V700H-900z" fill="url(#mg)"/></mask>
+    <path d="M590-34a34 34 0 1 0 30 52a40 40 0 0 1-30-52z" fill="#ffe9bd"/>
+    <!-- tetangga -->
+    <g mask="url(#pudar)">
+    <g fill="#0a2e38"><path d="M-60 180H104V470H-60z"/><path d="M536 130H700V470H536z"/><path d="M-60 168H110v14H-60zM530 118H700v14H530z" fill="#0c3541"/></g>
+    <g fill="#061f27"><path d="M-6 214h40v62H-6zM54 214h34v62H54zM566 168h38v66h-38zM620 168h40v66h-40zM566 262h38v60h-38z"/><path d="M-60 330H92V470H-60zM548 350H700V470H548z"/></g>
+    <path d="M54 214h34v62H54z" fill="#d89550" opacity=".75"/><path d="M54 244h34M71 214v62" stroke="#0a2e38" stroke-width="4"/>
+    <g stroke="#0d3743" stroke-width="3"><path d="M-60 346H92M-60 362H92M-60 378H92M-60 394H92M-60 410H92M-60 426H92M-60 442H92M548 366H700M548 382H700M548 398H700M548 414H700M548 430H700M548 446H700"/></g>
+    <path d="M-60 96C120 132 260 40 700 84M-60 110C140 150 300 60 700 98" fill="none" stroke="#0e3b47" stroke-width="2.5"/>
+    <path d="M536 130H1500V470H536zM530 118H1500v14H530z" fill="#0a2e38"/><path d="M566 168h38v66h-38zM620 168h40v66h-40zM566 262h38v60h-38zM548 350H1500V470H548z" fill="#061f27"/><path d="M620 262h40v60h-40z" fill="#d89550" opacity=".6"/>
+    <path d="M548 366H1500M548 382H1500M548 398H1500M548 414H1500M548 430H1500M548 446H1500" stroke="#0d3743" stroke-width="3"/>
+    <path d="M-900 470H1500V490H-900z" fill="#12414e"/><path d="M-900 490H1500V900H-900z" fill="#041a21"/></g>
+    <!-- ruko -->
+    <path d="M104 62H536V470H104z" fill="url(#wall)"/><path d="M94 48H546v20H94z" fill="#1d5866"/><path d="M104 68H536v7H104z" fill="#0b303b"/>
+    <g id="atasan"><g fill="#0b303b"><path d="M134 92h84v96h-84zM278 92h84v96h-84zM422 92h84v96h-84z"/></g>
+      <path d="M284 98h72v84h-72z" fill="url(#lamp)"/><path d="M140 98h72v84h-72zM428 98h72v84h-72z" fill="#08262f"/>
+      <path d="M320 98v84M284 138h72M176 98v84M140 138h72M464 98v84M428 138h72" stroke="#1d5866" stroke-width="5"/>
+      <path d="M284 98h20c0 34-6 60-20 84zM356 98h-20c0 34 6 60 20 84z" fill="#c9743f" opacity=".75"/>
+      <g fill="#1d5866"><path d="M128 188h96v8h-96zM272 188h96v8h-96zM416 188h96v8h-96z"/></g>
+      <path d="M140 188c2-16 12-20 16-10 4-14 14-12 16 0 6-12 16-6 16 10z" fill="#2f8f6c"/><path d="M138 188h54v8h-54z" fill="#b2603b"/>
+      <path d="M440 150h48v26h-48z" fill="#c8d8d6"/><circle cx="456" cy="163" r="9" fill="#7d9896"/><path d="M473 157h10M473 163h10M473 169h10" stroke="#7d9896" stroke-width="2"/></g>
+    <!-- papan -->
+    <ellipse cx="320" cy="258" rx="230" ry="56" class="lit" opacity=".34" filter="url(#blur)"/>
+    <path d="M118 212H522V302H118z" fill="#071c24"/><rect class="tube" x="128" y="221" width="384" height="72" rx="14" stroke-width="3.5" filter="url(#glow)"/>
+    <text id="sign" x="320" y="258" text-anchor="middle" dominant-baseline="central" font-size="50">Warung Kita</text>
+    <!-- etalase -->
+    <path d="M128 330H398V462H128z" fill="url(#lamp)"/><g id="isi"></g>
+    <path d="M128 330H398V462H128zM263 330v132" fill="none" stroke="#0a2c36" stroke-width="7"/>
+    <path d="M416 330h96v140h-96z" fill="#0a2c36"/><path d="M425 339h78v131h-78z" fill="#f0b469"/><path d="M425 440h78v30h-78z" fill="#0f3a46"/><circle cx="434" cy="418" r="4" fill="#0a2c36"/>
+    <rect x="436" y="358" width="56" height="28" rx="6" fill="#071c24"/><text x="464" y="378" text-anchor="middle" font-size="16" font-family="Tilt Neon,sans-serif" fill="#c8fff4">Buka</text>
+    <path d="M116 302H526l14 34H102z" fill="url(#aw)"/><path d="M102 336h438v6H102z" fill="#071c24" opacity=".35"/>
+    <path d="M536 356h34v22h-34z" fill="none"/>
+    <!-- pot -->
+    <path d="M518 440h32l-5 32h-22z" fill="#b2603b"/><path d="M534 442c-18-20-24-40-14-48 8 8 12 20 14 34 0-24 6-40 16-44 6 14-2 38-16 58z" fill="#2f8f6c"/>
+    <!-- jalan basah -->
+    <g filter="url(#wet)" opacity=".62"><path d="M140 494h250l-10 60H156z" fill="#e79a4c" opacity=".5"/><path d="M426 494h76l-6 48h-62z" fill="#f0b469" opacity=".5"/>
+      <text id="sign2" transform="translate(320 552) scale(1 -.8)" text-anchor="middle" dominant-baseline="central" font-family="Tilt Neon,sans-serif" font-size="50" class="lit">Warung Kita</text></g>
+    <path d="M60 520h90M230 574h140M470 536h120M20 562h70" stroke="#0f3f4c" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="try">
+    <label for="nama">Coba tulis nama usahamu</label>
+    <input id="nama" maxlength="20" autocomplete="off" placeholder="Warung Kita">
+    <div class="pick" id="jenis" role="group" aria-label="Jenis usaha"></div>
+    <a class="btn" href="#jasa">Lihat contoh untuk usahamu</a>
+  </div>
+</div></section>
 
-    <!-- HALAMAN 1: JASA -->
-    <div class="page" id="p-jasa">
-      <div class="hero">
-        <span class="chip"><i></i>Terima proyek baru</span>
-        <h1>Website, tulisan, dan data yang <em>rapi</em>.</h1>
-        <p class="lead">Saya HYCHEAP. Saya membantu usaha kecil dan pelaku online punya halaman web sederhana, konten yang jelas, dan spreadsheet yang mudah dipakai. Cepat, jelas, dan bisa direvisi.</p>
-        <div class="cta">
-          <a class="btn" href="#kontak">Mulai proyek</a>
-          <a class="btn ghost" href="#cara-kerja">Lihat cara kerja dan contoh</a>
-        </div>
-      </div>
+<style>
+#jasa{background:var(--deep)}
+.serve{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);margin-top:44px;align-items:start}
+.tabs button{display:block;width:100%;text-align:left;border:0;background:none;padding:20px 0 20px 24px;border-left:3px solid var(--line);color:var(--soft)}
+.tabs button b{display:block;font:400 27px/1.2 "Tilt Neon",sans-serif;color:var(--ink)}
+.tabs button[aria-selected=true]{border-color:var(--neon)}
+.tabs button[aria-selected=true] b{color:var(--neon)}
+.stage{background:var(--wall);border-radius:26px;padding:clamp(18px,3vw,34px);min-height:520px;display:flex;flex-direction:column;gap:20px}
+.stage .demo{flex:1;display:grid;align-content:center}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:15.5px;border-top:1px solid var(--line);padding-top:18px}
+.scope b{display:block;margin-bottom:4px}.scope li{color:var(--soft);padding:2px 0}
+.phone{width:min(270px,100%);margin:auto;background:#fffaf2;color:#22161a;border:9px solid #04161c;border-radius:34px;overflow:hidden;font-size:14px;line-height:1.4}
+.phone .top{background:var(--neon);color:#1c0710;padding:26px 18px 20px}.phone .top strong{display:block;font:400 25px/1.1 "Tilt Neon",sans-serif;margin-bottom:6px;overflow-wrap:anywhere}
+.phone li{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;border-bottom:1px solid #eadfcd}.phone li span{font-weight:700;white-space:nowrap}
+.phone .go{margin:14px 18px 18px;padding:11px;text-align:center;border-radius:12px;background:#22161a;color:#fff;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.seg button{min-height:44px;padding:6px 18px;border:0;border-radius:12px;background:var(--night)}.seg button[aria-pressed=true]{background:var(--lamp);color:#2a1a05;font-weight:700}
+.paper{background:#fffaf2;color:#22161a;border-radius:6px;padding:26px;font-size:18px;min-height:190px}.paper h3{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;background:#fffaf2;color:#22161a;border-radius:10px;overflow:hidden;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #eadfcd}th{font-size:14px;font-weight:600;background:#f1e5d0}th:first-child,td:first-child{text-align:left}
+td input{width:64px;min-height:44px;text-align:right;border:2px solid #cbb994;border-radius:8px;background:#fff;color:#22161a;padding:4px 8px;font-size:16px}
+td.low{background:#ffd9d4;color:#8a1423;font-weight:700}tfoot td{font-weight:700;font-size:17px;border:0}
+.chat{background:#04161c;border-radius:18px;padding:18px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.chat p{max-width:84%;padding:9px 14px;border-radius:16px;background:var(--wall);white-space:pre-line;font-size:15.5px;line-height:1.45}.chat p.me{align-self:flex-end;background:var(--neon);color:#1c0710}
+.ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ask button{min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:999px;background:none;font-size:15.5px}.ask button:hover{border-color:var(--neon)}
+@media(max-width:820px){.serve{grid-template-columns:minmax(0,1fr)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs button{border:2px solid var(--line);border-radius:14px;padding:12px 14px}.tabs button b{font-size:20px}.tabs button span{display:none}}
+@media(max-width:480px){.scope{grid-template-columns:1fr}th,td{padding:8px 6px}td input{width:54px}}
+</style>
+<section id="jasa"><div class="in">
+  <h2>Empat jasa, semuanya bisa kamu coba di sini</h2>
+  <p class="sub">Contohnya memakai nama dan jenis usaha yang kamu pilih di atas. Harga dan angkanya hanya contoh.</p>
+  <div class="serve">
+    <div class="tabs" role="tablist" aria-label="Pilih jasa" id="tabs"></div>
+    <div class="stage" role="tabpanel" id="stage" tabindex="0"><div class="demo" id="demo"></div><div class="scope" id="scope"></div></div>
+  </div>
+</div></section>
 
-      <section>
-        <p class="eyebrow">Jasa</p>
-        <h2>Tiga jasa, masing-masing dengan batas yang jelas</h2>
-        <p class="sub">Setiap jasa saya jelaskan apa yang kamu dapat, apa yang tidak termasuk, dan untuk siapa cocoknya, supaya tidak ada kejutan di tengah jalan.</p>
+<style>
+#portofolio{background:#2b1040}
+.bit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.robot{display:block;width:min(360px,82%);margin:auto;height:auto;filter:drop-shadow(0 0 40px #7bff9b44)}
+.bubble{background:#7bff9b;color:#0d2415;border-radius:18px;padding:18px 22px;margin-bottom:26px;position:relative;font-weight:500;min-height:112px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;border:8px solid transparent;border-top-color:#7bff9b}
+#portofolio .sub{color:#d6c3e6}
+.line6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:s}
+.line6 button{min-height:62px;padding:10px 16px;text-align:left;border:2px solid #5c3379;border-radius:12px;background:none;font-weight:600}
+.line6 button::before{counter-increment:s;content:counter(s);color:#7bff9b;margin-right:10px}
+.line6 button[aria-pressed=true]{background:#7bff9b;border-color:#7bff9b;color:#0d2415}.line6 button[aria-pressed=true]::before{color:inherit}
+@media(max-width:820px){.bit{grid-template-columns:minmax(0,1fr)}.robot{width:210px}.bit>div:first-child{order:2}}
+@media(max-width:480px){.line6{grid-template-columns:1fr 1fr}}
+</style>
+<section id="portofolio"><div class="in bit">
+  <div><p class="bubble" id="kata" aria-live="polite"></p><svg class="robot" id="robot" viewBox="0 0 160 150" shape-rendering="crispEdges" role="img" aria-label="Bitbo, robot pixel ungu dengan wajah layar hijau"></svg></div>
+  <div><h2>Bitbo, tim konten yang isinya program</h2>
+    <p class="sub">Bitbo membuat video pendek dan carousel tentang crypto dan teknologi untuk pemula. Enam program bekerja berurutan, dan saya mengecek hasilnya sebelum tayang. Klik tiap tahap untuk melihat tugasnya.</p>
+    <div class="line6" id="tahap"></div>
+    <p class="note" style="margin-top:22px;color:#d6c3e6">Proyek pribadi, masih dikembangkan. Cara kerja yang sama bisa dipakai untuk katalog produk atau laporan rutin usahamu.</p></div>
+</div></section>
 
-        <div class="stack">
-          <article class="svc">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/></svg>
-            <div>
-              <h3>1. Website satu halaman</h3>
-              <p>Landing page untuk usaha, jasa, atau profil pribadi, tampil rapi di HP dan komputer.</p>
-              <div class="cols">
-                <div><h4>Yang kamu dapat</h4>
-                  <ul class="dots"><li>Desain responsif sesuai warna usahamu</li><li>Bagian jasa atau produk, tentang, dan kontak</li><li>Tombol WhatsApp yang langsung terbuka</li><li>Revisi kecil sampai sesuai kesepakatan</li></ul></div>
-                <div><h4>Cocok untuk</h4>
-                  <ul class="dots"><li>Warung, kafe, dan toko kecil</li><li>Jasa servis dan freelancer</li><li>Acara atau promo singkat</li></ul></div>
-                <div><h4>Tidak termasuk</h4>
-                  <ul class="dots no"><li>Pembelian domain dan hosting</li><li>Sistem pembayaran atau login pengguna</li></ul></div>
-              </div>
-            </div>
-          </article>
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;counter-reset:n}
+.steps li{padding:30px 26px 0 0;border-top:3px solid var(--line);position:relative}
+.steps li::before{counter-increment:n;content:counter(n);position:absolute;top:-23px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:3px solid var(--neon);font:400 21px "Tilt Neon",sans-serif}
+.steps p{color:var(--soft);margin-top:8px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:3px solid var(--line);margin-left:22px;padding:4px 0 34px 40px}.steps li::before{left:-23px;top:-4px}.steps li:last-child{padding-bottom:0}}
+</style>
+<section id="cara-kerja"><div class="in">
+  <h2>Dari obrolan sampai jadi</h2>
+  <ol class="steps" style="padding:0;list-style:none">
+    <li><h3>Diskusi</h3><p>Kamu cerita kebutuhannya. Kita sepakati isi pekerjaan, waktu, dan harga.</p></li>
+    <li><h3>Pengerjaan</h3><p>Saya kerjakan dengan bantuan AI supaya cepat, lalu saya periksa sendiri hasilnya.</p></li>
+    <li><h3>Draf dan revisi</h3><p>Kamu lihat draf pertama dan beri masukan. Saya perbaiki sesuai kesepakatan.</p></li>
+    <li><h3>Serah terima</h3><p>File atau link diserahkan lengkap dengan cara memakainya.</p></li>
+  </ol>
+</div></section>
 
-          <article class="svc">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>
-            <div>
-              <h3>2. Artikel dan konten</h3>
-              <p>Tulisan berbahasa Indonesia yang jelas dan enak dibaca. Topik pasar dan keuangan juga bisa saya kerjakan.</p>
-              <div class="cols">
-                <div><h4>Yang kamu dapat</h4>
-                  <ul class="dots"><li>Artikel edukasi atau blog</li><li>Deskripsi produk dan caption</li><li>Gaya bahasa disesuaikan dengan audiensmu</li><li>Revisi kecil setelah draf pertama</li></ul></div>
-                <div><h4>Cocok untuk</h4>
-                  <ul class="dots"><li>Blog yang butuh konten rutin</li><li>Toko online dengan banyak produk</li><li>Komunitas atau channel edukasi</li></ul></div>
-                <div><h4>Tidak termasuk</h4>
-                  <ul class="dots no"><li>Janji peringkat Google tertentu</li><li>Saran investasi atau sinyal trading</li></ul></div>
-              </div>
-            </div>
-          </article>
+<style>
+#tanya{background:var(--lamp);color:#2a1a05}
+#tanya .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:2px solid #d9a950}summary{cursor:pointer;padding:18px 40px 18px 0;font-size:20px;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:30px;font-weight:400}details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 22px 0;max-width:62ch}#tanya :focus-visible{outline-color:#2a1a05}
+@media(max-width:820px){#tanya .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tanya"><div class="in"><h2>Yang biasanya ditanyakan</h2><div>
+  <details open><summary>Berapa biayanya?</summary><p>Tergantung isi pekerjaannya, dan harganya kita sepakati sebelum mulai. Untuk proyek pertama saya beri harga bersahabat, dengan syarat hasilnya boleh saya tampilkan di sini.</p></details>
+  <details><summary>Sudah pernah mengerjakan untuk siapa?</summary><p>Saya sedang membangun portofolio, jadi yang ada di halaman ini proyek buatan sendiri. Saya tidak memasang ulasan atau klien yang belum ada.</p></details>
+  <details><summary>Apa pakai AI?</summary><p>Ya, untuk mempercepat draf. Setiap hasil saya baca, uji, dan rapikan sendiri sebelum dikirim.</p></details>
+  <details><summary>Apa yang belum bisa dikerjakan?</summary><p>Desain logo, toko online penuh, dan aplikasi dengan login. Kalau kebutuhanmu di luar kemampuan saya, saya katakan di awal.</p></details>
+  <details><summary>Domain dan hosting termasuk?</summary><p>Tidak. Website sederhana bisa tayang gratis di GitHub Pages. Kalau mau alamat sendiri seperti namausaha.com, domainnya dibeli atas namamu.</p></details>
+</div></div></section>
 
-          <article class="svc">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>
-            <div>
-              <h3>3. Spreadsheet dan tracker</h3>
-              <p>Data mentah yang berantakan dirapikan, atau dibuatkan tracker baru yang menghitung sendiri.</p>
-              <div class="cols">
-                <div><h4>Yang kamu dapat</h4>
-                  <ul class="dots"><li>Tabel rapi dengan format seragam</li><li>Rumus otomatis (total, saldo, persentase)</li><li>Tracker: jurnal, keuangan, stok, jadwal</li><li>Cara pakai singkat di sheet terpisah</li></ul></div>
-                <div><h4>Cocok untuk</h4>
-                  <ul class="dots"><li>Pencatatan usaha kecil</li><li>Jurnal trading dan keuangan pribadi</li><li>Data yang menumpuk dan sulit dibaca</li></ul></div>
-                <div><h4>Tidak termasuk</h4>
-                  <ul class="dots no"><li>Aplikasi atau database khusus</li><li>Input data dalam jumlah sangat besar</li></ul></div>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="cta" style="margin-top:28px"><a class="btn" href="#kontak">Tanyakan jasa ini</a></div>
-      </section>
-    </div>
-
-    <!-- HALAMAN 2: CARA KERJA + CONTOH KERJA -->
-    <div class="page" id="p-cara-kerja">
-      <div class="pagehead">
-        <p class="eyebrow">Cara kerja</p>
-        <h1 class="sm">Alurnya jelas dari awal sampai <em>serah terima</em></h1>
-        <p class="lead">Kamu selalu tahu apa yang sedang dikerjakan dan kapan hasilnya dikirim.</p>
-      </div>
-
-      <section class="first">
-        <div class="grid2">
-          <div class="card"><div class="num">01</div><h3>Diskusi</h3><p>Kamu jelaskan kebutuhan lewat chat. Saya tanyakan hal penting, lalu kita sepakati isi pekerjaan, estimasi waktu, dan harga.</p></div>
-          <div class="card"><div class="num">02</div><h3>Pengerjaan</h3><p>Saya kerjakan dengan bantuan AI untuk mempercepat. Seluruh hasilnya saya baca dan periksa sendiri.</p></div>
-          <div class="card"><div class="num">03</div><h3>Draf dan revisi</h3><p>Draf pertama dikirim lebih dulu. Kamu beri masukan, saya perbaiki sampai sesuai kesepakatan.</p></div>
-          <div class="card"><div class="num">04</div><h3>Serah terima</h3><p>File atau link diserahkan lengkap dengan penjelasan singkat cara memakainya.</p></div>
-        </div>
-      </section>
-
-      <section>
-        <p class="eyebrow">Contoh kerja</p>
-        <h2>Contoh yang bisa langsung dicoba</h2>
-        <p class="sub">Semua ini proyek contoh buatan sendiri untuk menunjukkan gaya kerja saya, bukan pekerjaan klien. Website yang sedang kamu lihat ini juga contoh jasa nomor 1.</p>
-
-        <div class="work">
-          <div class="panel">
-            <div class="panel-head"><span>Contoh tool web</span><b>Kalkulator ukuran posisi</b></div>
-            <div class="panel-body">
-              <div class="form">
-                <label for="modal">Modal (USD)<input id="modal" type="number" min="0" step="any" value="500" inputmode="decimal"></label>
-                <label for="risk">Risiko per trade (%)<input id="risk" type="number" min="0" step="any" value="2" inputmode="decimal"></label>
-                <label for="entry">Harga entry<input id="entry" type="number" min="0" step="any" value="100" inputmode="decimal"></label>
-                <label for="sl">Harga stop loss<input id="sl" type="number" min="0" step="any" value="97" inputmode="decimal"></label>
-              </div>
-              <div class="out" id="out" aria-live="polite"></div>
-              <p class="note">Hanya hitungan matematika, bukan saran trading.</p>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><span>Contoh spreadsheet (jasa 3)</span><b>Jurnal sederhana</b></div>
-            <div class="panel-body">
-              <div class="sheet-wrap">
-                <table class="sheet">
-                  <thead><tr><th>Tanggal</th><th>Aset</th><th>Hasil ($)</th><th>Saldo ($)</th></tr></thead>
-                  <tbody id="sheet"></tbody>
-                </table>
-              </div>
-              <p class="note">Data contoh. Saldo dan warna dihitung otomatis dari kolom hasil.</p>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head"><span>Contoh tulisan (jasa 2)</span><b>Apa itu stop loss?</b></div>
-            <div class="panel-body sample">
-              <p>Stop loss adalah perintah otomatis untuk menutup posisi saat harga menyentuh batas kerugian yang sudah kamu tentukan sebelum masuk.</p>
-              <p>Fungsinya sederhana: membatasi rugi pada satu transaksi. Tanpa stop loss, keputusan menutup posisi bergantung pada perasaan saat harga bergerak melawan kamu, dan di situ biasanya kerugian membesar.</p>
-              <p>Tentukan stop loss dari struktur harga, lalu hitung ukuran posisi dari batas rugi yang sanggup kamu terima, bukan sebaliknya.</p>
-              <p class="note">Teks contoh edukasi umum, bukan saran investasi.</p>
-            </div>
-          </div>
-        </div>
-        <div class="cta" style="margin-top:28px"><a class="btn" href="#kontak">Pesan proyek serupa</a></div>
-      </section>
-    </div>
-
-    <!-- HALAMAN 3: TENTANG -->
-    <div class="page" id="p-tentang">
-      <div class="pagehead">
-        <p class="eyebrow">Tentang</p>
-        <h1 class="sm">Siapa di balik <em>HYCHEAP</em></h1>
-        <p class="lead">Saya memakai nama HYCHEAP untuk jasa ini. Di bawah ini penjelasan jujur tentang latar saya, cara saya bekerja, dan batasannya.</p>
-      </div>
-
-      <section class="first">
-        <h2>Posisi saya sekarang</h2>
-        <div class="prose">
-          <p><strong>Saya sedang membangun portofolio.</strong> Halaman ini berisi proyek contoh, belum daftar klien, dan saya tidak akan memasang ulasan atau klien yang belum ada.</p>
-          <p>Untuk proyek pertama, saya menawarkan harga bersahabat dengan syarat saya boleh menampilkan hasilnya di portofolio dan meminta ulasan jujur setelah selesai.</p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Latar yang saya bawa</h2>
-        <div class="facts">
-          <div class="fact"><b>Terbiasa dengan data pasar</b><span>Saya aktif membaca pergerakan pasar dan menulis analisis, jadi nyaman dengan angka, tabel, dan grafik.</span></div>
-          <div class="fact"><b>Pencatatan yang disiplin</b><span>Saya terbiasa menyimpan jurnal dan mengecek hasil secara teratur, kebiasaan yang sama saya pakai saat memeriksa pekerjaan.</span></div>
-          <div class="fact"><b>Memegang aturan risiko</b><span>Di trading saya bekerja dengan batas rugi yang jelas. Di proyek, itu berarti ruang lingkup dan waktu disepakati dulu di awal.</span></div>
-          <div class="fact"><b>Belajar dengan praktik</b><span>Saya belajar lewat teori singkat lalu langsung dipraktikkan. Hasilnya bisa kamu lihat langsung di halaman contoh kerja.</span></div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Cara saya memakai AI</h2>
-        <div class="prose">
-          <p>Saya memakai AI untuk menyusun draf website, tulisan, dan rumus spreadsheet dengan lebih cepat. <strong>Setiap hasil saya baca, uji, dan rapikan sendiri</strong> sebelum dikirim, supaya yang kamu terima bukan keluaran mentah.</p>
-          <p>Kalau proyekmu butuh sesuatu di luar kemampuan saya, saya katakan di awal. Lebih baik menolak daripada menjanjikan yang tidak bisa saya penuhi.</p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Yang saya kerjakan dan belum</h2>
-        <div class="cols" style="max-width:760px">
-          <div><h4>Bisa</h4>
-            <ul class="dots"><li>Website satu halaman</li><li>Artikel dan deskripsi produk</li><li>Spreadsheet dan tracker</li><li>Revisi kecil setelah draf</li></ul></div>
-          <div><h4>Belum bisa</h4>
-            <ul class="dots no"><li>Desain logo dan branding</li><li>Aplikasi dengan login atau database</li><li>Website banyak halaman dan toko online penuh</li><li>Saran investasi atau sinyal trading</li></ul></div>
-        </div>
-        <div class="cta" style="margin-top:28px"><a class="btn" href="#kontak">Hubungi saya</a></div>
-      </section>
-    </div>
-
-    <!-- HALAMAN 4: KONTAK -->
-    <div class="page" id="p-kontak">
-      <div class="pagehead">
-        <p class="eyebrow">Kontak</p>
-        <h1 class="sm">Ceritakan <em>kebutuhanmu</em></h1>
-        <p class="lead">Kirim pesan singkat tentang apa yang mau dibuat dan kapan dibutuhkan. Saya balas secepatnya.</p>
-      </div>
-
-      <section class="first">
-        <div class="contact-actions" id="contactActions"></div>
-      </section>
-
-      <section>
-        <h2>Supaya cepat dipahami, sertakan ini</h2>
-        <p class="sub">Salin format di bawah, isi, lalu kirim lewat kontak di atas.</p>
-        <div class="panel" style="max-width:640px">
-          <div class="panel-head"><span>Format pesan</span><span><button class="btn ghost" id="copyBtn" type="button" style="padding:6px 14px;font-size:14px">Salin</button><span class="copied" id="copied" role="status"></span></span></div>
-          <div class="panel-body"><pre class="brief" id="brief">Jasa yang dibutuhkan: (website / artikel / spreadsheet)
-Untuk apa: (usaha apa, tujuannya)
-Isi atau data yang sudah ada:
-Contoh yang kamu suka (link, jika ada):
-Batas waktu:
-Anggaran:</pre></div>
-        </div>
-      </section>
-    </div>
-
-  </main>
-
-  <footer>
-    <span>HYCHEAP</span>
-    <span>Dibuat dengan bantuan AI</span>
-  </footer>
-</div>
+<style>
+.brief{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);margin-top:40px;align-items:start}
+.brief form{display:grid;gap:20px}.brief label,.brief legend{font-weight:600;display:block;margin-bottom:8px;padding:0}fieldset{border:0;margin:0;padding:0}
+.brief input,.brief textarea{width:100%;min-height:52px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;background:var(--deep)}
+.brief textarea{min-height:120px;resize:vertical}.brief input:focus,.brief textarea:focus{border-color:var(--neon);outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}fieldset .pick{margin:0}
+.letter{background:#fffaf2;color:#22161a;border-radius:6px;padding:28px;box-shadow:0 0 60px color-mix(in srgb,var(--neon) 22%,transparent)}
+.letter pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+footer{background:var(--deep);padding:28px 0;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(max-width:820px){.brief{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<section id="kontak"><div class="in">
+  <h2>Ceritakan kebutuhanmu, pesannya saya susunkan</h2>
+  <div class="brief">
+    <form id="form"><fieldset><legend>Butuh apa?</legend><div class="pick" id="butuh"></div></fieldset>
+      <div><label for="cerita">Ceritakan singkat</label><textarea id="cerita" placeholder="Misalnya: mau web satu halaman untuk menampilkan menu dan lokasi"></textarea></div>
+      <div class="two"><div><label for="kapan">Dibutuhkan kapan</label><input id="kapan" placeholder="Misalnya: bulan depan"></div><div><label for="dana">Kisaran anggaran</label><input id="dana" placeholder="Boleh dikosongkan"></div></div>
+    </form>
+    <div><div class="letter"><pre id="surat"></pre></div><div class="act" id="act"><button class="btn line" type="button" id="salin">Salin pesan</button><span id="info" role="status" class="note"></span></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span>HYCHEAP</span><span id="alamat"></span></div></footer>
 
 <script>
-/* Isi kontak di sini. Kosongkan string untuk menyembunyikan tombolnya.
-   whatsapp: nomor dengan kode negara tanpa tanda plus, contoh "6281234567890" */
-var CONTACT = { whatsapp: "", email: "" };
+/* ISI DI SINI: alamat email yang menerima pesan dari pengunjung */
+const EMAIL = "issaiahmaleakhi@gmail.com";
 
-/* Navigasi antar halaman lewat hash */
-(function () {
-  var names = ["jasa", "cara-kerja", "tentang", "kontak"];
-  function show() {
-    var h = (location.hash || "").replace("#", "");
-    if (names.indexOf(h) === -1) h = "jasa";
-    names.forEach(function (n) {
-      document.getElementById("p-" + n).classList.toggle("on", n === h);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
-      if (a.getAttribute("data-nav") === h) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-    window.scrollTo(0, 0);
-  }
-  window.addEventListener("hashchange", show);
-  show();
-})();
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
 
-/* Tombol kontak */
-(function () {
-  var box = document.getElementById("contactActions");
-  var any = false;
-  if (CONTACT.whatsapp) {
-    any = true;
-    var w = document.createElement("a");
-    w.className = "btn"; w.textContent = "Chat WhatsApp";
-    w.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Halo HYCHEAP, saya mau tanya soal jasa kamu.");
-    box.appendChild(w);
-  }
-  if (CONTACT.email) {
-    any = true;
-    var e = document.createElement("a");
-    e.className = "btn ghost"; e.textContent = CONTACT.email;
-    e.href = "mailto:" + CONTACT.email;
-    box.appendChild(e);
-  }
-  if (!any) {
-    var s = document.createElement("span");
-    s.className = "contact-empty";
-    s.textContent = "Kontak segera tersedia.";
-    box.appendChild(s);
-  }
-})();
+const botol = (x, y, c) => `<path d="M${x} ${y}v-20q0-5 4-7v-8h6v8q4 2 4 7v20z" fill="${c}"/>`;
+const rak = y => `<path d="M134 ${y}h126v6H134zM268 ${y}h126v6H268z" fill="#8a4f28"/>`;
+const mesin = x => `<rect x="${x}" y="388" width="56" height="68" rx="5" fill="#f2f7f7"/><circle cx="${x + 28}" cy="426" r="19" fill="#8fb9c4"/><circle cx="${x + 28}" cy="426" r="13" fill="#2b7f96"/><path d="M${x + 16} 429q12-8 24 0" stroke="#d6f4fa" stroke-width="4" fill="none"/><path d="M${x + 8} 397h18" stroke="#8fb9c4" stroke-width="4"/>`;
+const dus = (x, y, w = 40) => `<path d="M${x} ${y}h${w}v32h-${w}z" fill="#b97a41"/><path d="M${x + w / 2 - 4} ${y}h8v32h-8z" fill="#e4bd84"/>`;
+const cangkir = x => `<path d="M${x} 412h24v10q0 10-12 10t-12-10z" fill="#fff8ea"/><path d="M${x + 24} 414q9 2 0 12" stroke="#fff8ea" stroke-width="3" fill="none"/>`;
+const J = {
+  warung: { n: "Warung", contoh: "Warung Kita", neon: "#ff6b7f", kata: "Lauk hangat, harga pas di kantong.", aksi: "Pesan sekarang", satuan: "porsi", jam: "07.00 sampai 21.00",
+    b: [["Nasi campur", 18000, 40, 26], ["Ayam goreng", 15000, 30, 27], ["Es teh", 5000, 60, 41], ["Kerupuk", 2000, 50, 18]],
+    isi: rak(376) + rak(416) + [140, 160, 180, 200, 220, 238].map((x, i) => botol(x, 376, ["#c5394a", "#2f8f6c", "#e9a13a"][i % 3])).join("") + [274, 296, 318, 340, 362, 378].map((x, i) => botol(x, 376, ["#2f8f6c", "#c5394a", "#356f9c"][i % 3])).join("") + `<path d="M140 416v-22h26v22zM172 416v-28h22v28zM200 416v-18h50v18z" fill="#c5394a"/><path d="M274 416v-24h30v24zM310 416v-18h24v18zM340 416v-27h46v27z" fill="#356f9c"/><path d="M134 430h260v28H134z" fill="#6d3a1d"/>` },
+  kafe: { n: "Kafe", contoh: "Kopi Sudut", neon: "#ffb84d", kata: "Kopi segar dan tempat duduk yang betah.", aksi: "Reservasi meja", satuan: "gelas", jam: "09.00 sampai 23.00",
+    b: [["Kopi susu", 22000, 50, 38], ["Americano", 18000, 40, 21], ["Croissant", 24000, 20, 17], ["Teh leci", 20000, 30, 12]],
+    isi: `<path d="M170 334v24M214 334v14M310 334v24M356 334v14" stroke="#5a2f18" stroke-width="3"/><path d="M154 374q16-26 32 0zM198 364q16-26 32 0zM294 374q16-26 32 0zM340 364q16-26 32 0z" fill="#8a3b22"/><path d="M134 432h260v8H134z" fill="#5a2f18"/>` + cangkir(150) + cangkir(210) + cangkir(296) + `<rect x="336" y="392" width="48" height="40" rx="5" fill="#8b9da0"/><path d="M346 404h28M360 412v10" stroke="#2b3d42" stroke-width="5"/><path d="M142 440h244v18H142z" fill="#7c4423"/>` },
+  laundry: { n: "Laundry", contoh: "Bersih Wangi", neon: "#5fe3f0", kata: "Antar pagi, ambil sore, wangi tahan lama.", aksi: "Jadwalkan jemput", satuan: "kg", jam: "08.00 sampai 20.00",
+    b: [["Cuci setrika", 8000, 120, 86], ["Setrika saja", 5000, 60, 34], ["Cuci sepatu", 30000, 10, 9], ["Selimut", 25000, 15, 6]],
+    isi: `<path d="M134 352h260" stroke="#5a2f18" stroke-width="3"/><path d="M146 352l-8 26h36l-8-26zM190 352l-6 28h32l-6-28zM290 352l-8 28h36l-8-28zM340 352l-7 26h34l-7-26z" fill="#2b7f96"/>` + mesin(138) + mesin(200) + mesin(274) + mesin(336) },
+  distributor: { n: "Distributor", contoh: "Sumber Rejeki", neon: "#b9a2ff", kata: "Stok lengkap untuk toko dan grosir.", aksi: "Minta daftar harga", satuan: "karton", jam: "08.00 sampai 17.00",
+    b: [["Air mineral", 38000, 200, 164], ["Mi instan", 112000, 90, 83], ["Minyak 1 L", 205000, 60, 31], ["Kopi saset", 148000, 70, 45]],
+    isi: dus(138, 426) + dus(180, 426) + dus(222, 426, 36) + dus(152, 393) + dus(196, 393) + dus(174, 360) + dus(272, 426, 54) + dus(330, 426, 60) + dus(290, 393, 50) + dus(344, 393, 44) + dus(316, 360, 46) }
+};
+const JASA = [
+  { k: "web", n: "Website", d: "Satu halaman yang rapi di HP dan komputer.", ya: ["Desain sesuai warna usahamu", "Bagian produk, lokasi, dan kontak", "Revisi sesuai kesepakatan"], no: ["Domain dan hosting", "Pembayaran online"] },
+  { k: "tulis", n: "Artikel dan konten", d: "Deskripsi produk, caption, dan artikel blog.", ya: ["Gaya bahasa sesuai pembeli", "Deskripsi, caption, atau artikel", "Revisi setelah draf pertama"], no: ["Janji peringkat Google", "Saran investasi"] },
+  { k: "sheet", n: "Spreadsheet dan tracker", d: "Stok, penjualan, dan laporan yang menghitung sendiri.", ya: ["Rumus dan peringatan otomatis", "Stok, keuangan, atau kunjungan sales", "Panduan pakai singkat"], no: ["Aplikasi dengan login", "Input data harian"] },
+  { k: "bot", n: "Bot dan automasi", d: "Balas pertanyaan, catat pesanan, kirim rekap.", ya: ["Bot Telegram sesuai kebutuhan", "Laporan otomatis terjadwal", "Panduan memasang"], no: ["Biaya server dan API", "Kirim pesan massal"] }
+];
+const GAYA = {
+  Santai: (n, p) => `Lagi cari ${p}? Ke ${n} aja. Harganya ramah, pelayanannya cepat, dan kamu boleh tanya-tanya dulu.`,
+  Resmi: (n, p) => `${n} menyediakan ${p} dengan mutu yang terjaga dan harga yang jelas. Kami siap melayani pesanan perorangan maupun dalam jumlah besar.`,
+  Promo: (n, p) => `Khusus minggu ini, pesan ${p} di ${n} lebih hemat. Simpan pesan ini dan tunjukkan saat datang. Berlaku selama persediaan ada.`
+};
+const TAHAP = [
+  ["Riset", "Aku kumpulkan harga pasar dan berita teknologi terbaru dari sumbernya."], ["Penulis", "Aku ubah satu berita jadi naskah lima adegan dengan bahasa yang gampang dipahami."],
+  ["Penilai", "Aku beri nilai enam aspek naskah. Kalau kurang, naskahnya direvisi, paling banyak dua kali."], ["Produksi", "Aku carikan klip video yang cocok dengan isi tiap adegan."],
+  ["Suara", "Aku bacakan naskahnya jadi narasi bahasa Indonesia."], ["Editor", "Aku gabungkan klip, suara, dan teks jadi satu video siap dicek."]
+];
 
-/* Salin format pesan */
-(function () {
-  var btn = document.getElementById("copyBtn");
-  var msg = document.getElementById("copied");
-  btn.addEventListener("click", function () {
-    var text = document.getElementById("brief").textContent;
-    var ok = function () { msg.textContent = "Tersalin"; setTimeout(function () { msg.textContent = ""; }, 2000); };
-    var fail = function () { msg.textContent = "Tidak bisa menyalin, blok teksnya manual"; };
-    try {
-      navigator.clipboard.writeText(text).then(ok, fail);
-    } catch (e) { fail(); }
+const S = { jenis: "warung", jasa: "web", gaya: "Santai", tahap: 0, butuh: new Set(["Website"]) };
+let jual = {}, obrol = [], timer;
+const nama = () => $("nama").value.trim() || J[S.jenis].contoh;
+
+function neon(kedip) {
+  const j = J[S.jenis], el = $("sign");
+  document.documentElement.style.setProperty("--neon", j.neon);
+  $("isi").innerHTML = j.isi;
+  $("nama").placeholder = j.contoh;
+  el.textContent = $("sign2").textContent = nama();
+  el.setAttribute("font-size", 56);
+  const size = Math.min(56, 56 * 345 / (el.getComputedTextLength() || 345));
+  el.setAttribute("font-size", size); $("sign2").setAttribute("font-size", size);
+  if (kedip) { const s = $("scene"); s.classList.remove("on"); void s.getBoundingClientRect(); s.classList.add("on"); }
+}
+function pilihan(box, items, aktif, klik) {
+  box.innerHTML = items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${aktif(v)}">${t}</button>`).join("");
+  box.onclick = e => { const b = e.target.closest("button"); if (!b) return; klik(b.dataset.v); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", aktif(x.dataset.v))); };
+}
+function hitung() {
+  let t = 0;
+  J[S.jenis].b.forEach(([, h, stok], i) => {
+    const sisa = stok - jual[S.jenis][i]; t += h * jual[S.jenis][i];
+    const c = $("sisa" + i); c.textContent = sisa <= stok * .2 ? sisa + ", restok" : sisa; c.className = sisa <= stok * .2 ? "low" : "";
   });
-})();
-
-/* Kalkulator ukuran posisi */
-(function () {
-  var ids = ["modal", "risk", "entry", "sl"];
-  var out = document.getElementById("out");
-  function f(n, d) { return n.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function calc() {
-    var v = ids.map(function (i) { return parseFloat(document.getElementById(i).value); });
-    var modal = v[0], risk = v[1], entry = v[2], sl = v[3];
-    if (!(modal > 0) || !(risk > 0) || !(entry > 0) || !(sl > 0) || entry === sl) {
-      out.innerHTML = '<div><span>Hasil</span><strong class="warn">Isi semua kolom (entry dan SL harus beda)</strong></div>';
-      return;
-    }
-    var riskUsd = modal * risk / 100;
-    var dist = Math.abs(entry - sl);
-    var size = riskUsd / dist;
-    var notional = size * entry;
-    var lev = notional / modal;
-    var side = sl < entry ? "Long" : "Short";
-    out.innerHTML =
-      '<div><span>Arah</span><strong>' + side + '</strong></div>' +
-      '<div><span>Risiko maksimal</span><strong>$' + f(riskUsd, 2) + '</strong></div>' +
-      '<div><span>Jarak SL</span><strong>' + f(dist / entry * 100, 2) + '%</strong></div>' +
-      '<div><span>Ukuran posisi</span><strong>' + f(size, 4) + ' unit</strong></div>' +
-      '<div><span>Nilai posisi</span><strong>$' + f(notional, 2) + '</strong></div>' +
-      '<div><span>Leverage setara</span><strong>' + f(lev, 2) + 'x</strong></div>';
+  $("total").textContent = rp(t);
+}
+function chat() {
+  const c = $("chat"); if (!c) return;
+  c.innerHTML = obrol.map(([m, t]) => `<p class="${m ? "me" : ""}">${esc(t)}</p>`).join(""); c.scrollTop = c.scrollHeight;
+}
+function balas(q) {
+  const j = J[S.jenis], b = j.b;
+  return {
+    "Jam buka?": `${nama()} buka setiap hari, ${j.jam}.`,
+    "Daftar harga": b.map(x => `${x[0]}: ${rp(x[1])}`).join("\n"),
+    "Pesan 2": `Siap, 2 ${j.satuan} ${b[0][0].toLowerCase()}. Totalnya ${rp(b[0][1] * 2)}.\nPesanan sudah saya catat.`,
+    "Rekap untuk pemilik": `Rekap hari ini\n${b.map((x, i) => `${x[0]}: ${jual[S.jenis][i]} ${j.satuan}`).join("\n")}\nTotal ${rp(b.reduce((a, x, i) => a + x[1] * jual[S.jenis][i], 0))}`
+  }[q];
+}
+function demo() {
+  const j = J[S.jenis], n = esc(nama()), d = $("demo"), jasa = JASA.find(x => x.k === S.jasa);
+  clearTimeout(timer);
+  jual[S.jenis] ??= j.b.map(x => x[3]);
+  if (S.jasa === "web") d.innerHTML = `<div class="phone"><div class="top"><strong>${n}</strong>${j.kata}</div><ul>${j.b.slice(0, 3).map(x => `<li>${x[0]}<span>${rp(x[1])}</span></li>`).join("")}</ul><div class="go">${j.aksi}</div></div>`;
+  if (S.jasa === "tulis") {
+    d.innerHTML = `<div><div class="seg" id="gaya" role="group" aria-label="Gaya bahasa"></div><div class="paper"><h3>${j.b[0][0]} ${n}</h3><p id="teks"></p></div></div>`;
+    const tulis = () => $("teks").textContent = GAYA[S.gaya](nama(), j.b[0][0].toLowerCase()); tulis();
+    pilihan($("gaya"), Object.keys(GAYA).map(x => [x, x]), v => v === S.gaya, v => { S.gaya = v; tulis(); });
   }
-  ids.forEach(function (i) { document.getElementById(i).addEventListener("input", calc); });
-  calc();
-})();
+  if (S.jasa === "sheet") {
+    d.innerHTML = `<div><p style="margin-bottom:12px">Ubah angka terjual, lalu lihat sisa stok dan totalnya.</p><table><thead><tr><th>${n}</th><th>Harga</th><th>Terjual</th><th>Sisa</th></tr></thead><tbody>${j.b.map((x, i) => `<tr><td>${x[0]}</td><td>${rp(x[1])}</td><td><input type="number" inputmode="numeric" min="0" max="${x[2]}" id="jual${i}" value="${jual[S.jenis][i]}" aria-label="Terjual, ${x[0]}"></td><td id="sisa${i}"></td></tr>`).join("")}</tbody><tfoot><tr><td colspan="2">Total penjualan</td><td colspan="2" id="total"></td></tr></tfoot></table></div>`;
+    d.querySelectorAll("input").forEach((e, i) => e.oninput = () => { jual[S.jenis][i] = Math.max(0, Math.min(j.b[i][2], Math.floor(+e.value) || 0)); hitung(); });
+    d.querySelectorAll("input").forEach((e, i) => e.onchange = () => e.value = jual[S.jenis][i]);
+    hitung();
+  }
+  if (S.jasa === "bot") {
+    obrol = [[0, `Halo, ini bot ${nama()}. Ada yang bisa dibantu?`]];
+    d.innerHTML = `<div><div class="chat" id="chat" aria-live="polite"></div><div class="ask" id="ask">${["Jam buka?", "Daftar harga", "Pesan 2", "Rekap untuk pemilik"].map(q => `<button type="button" data-q="${q}">${q === "Pesan 2" ? "Pesan 2 " + j.b[0][0].toLowerCase() : q}</button>`).join("")}</div></div>`;
+    chat();
+    $("ask").onclick = e => { const b = e.target.closest("button"); if (!b) return; obrol.push([1, b.textContent]); chat(); setTimeout(() => { if (!b.isConnected) return; obrol.push([0, balas(b.dataset.q)]); chat(); }, 450); };
+  }
+  $("scope").innerHTML = `<div><b>Yang kamu dapat</b><ul>${jasa.ya.map(x => `<li>${x}</li>`).join("")}</ul></div><div><b>Tidak termasuk</b><ul>${jasa.no.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+}
+function tabs(fokus) {
+  $("tabs").innerHTML = JASA.map(x => `<button type="button" role="tab" id="tab-${x.k}" aria-controls="stage" aria-selected="${x.k === S.jasa}" tabindex="${x.k === S.jasa ? 0 : -1}" data-k="${x.k}"><b>${x.n}</b><span>${x.d}</span></button>`).join("");
+  $("stage").setAttribute("aria-labelledby", "tab-" + S.jasa);
+  if (fokus) $("tab-" + S.jasa).focus({ preventScroll: true });
+}
+const ganti = k => { S.jasa = k; tabs(true); demo(); };
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) ganti(b.dataset.k); };
+$("tabs").onkeydown = e => { const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!s) return; e.preventDefault(); ganti(JASA[(JASA.findIndex(x => x.k === S.jasa) + s + 4) % 4].k); };
 
-/* Tabel jurnal contoh */
-(function () {
-  var rows = [["02 Nov", "BTC", 12.5], ["03 Nov", "ETH", -6.0], ["04 Nov", "SOL", 9.2], ["05 Nov", "BTC", -5.0], ["06 Nov", "HYPE", 14.8]];
-  var saldo = 500, html = "";
-  rows.forEach(function (r) {
-    saldo += r[2];
-    var cls = r[2] >= 0 ? "pos" : "neg";
-    var sign = r[2] >= 0 ? "+" : "";
-    html += "<tr><td>" + r[0] + "</td><td>" + r[1] + '</td><td class="' + cls + '">' + sign + r[2].toFixed(2) + "</td><td>" + saldo.toFixed(2) + "</td></tr>";
-  });
-  document.getElementById("sheet").innerHTML = html;
-})();
+/* Bitbo */
+const PIX = [
+  ".......gg.......", ".......pp.......", "...pppppppppp...", "..pPPPPPPPPPPp..", "..pPkkkkkkkkPp..", ".ppPkgkkkkgkPpp.", ".ppPkgkkkkgkPpp.", "..pPkkkkkkkkPp..",
+  "..pPkkMMMMkkPp..", "..pPPPPPPPPPPp..", "...pppppppppp...", "....PPPPPPPP....", ".pp.PPgPPgPP.pp.", ".pp.PPPPPPPP.pp.", "....pp....pp...."];
+function robot() {
+  const w = { p: "#8a4dff", P: "#a878ff", k: "#0c1a14", g: "#7bff9b", M: S.tahap % 2 ? "#7bff9b" : "#0c1a14" };
+  let s = PIX.map((r, y) => [...r].map((c, x) => w[c] ? `<path d="M${x * 10} ${y * 10}h10v10h-10z" fill="${w[c]}"/>` : "").join("")).join("");
+  if (!(S.tahap % 2)) s += '<path d="M60 70h10v10h-10zM90 70h10v10h-10zM70 80h20v10h-20z" fill="#7bff9b"/>';
+  $("robot").innerHTML = s; $("kata").textContent = TAHAP[S.tahap][1];
+}
+
+/* Pesan */
+function surat() {
+  const v = id => $(id).value.trim(), l = [`Halo HYCHEAP, saya butuh ${[...S.butuh].join(", ").toLowerCase() || "bantuan digital"}.`];
+  if (v("nama")) l.push(`Nama usaha: ${v("nama")} (${J[S.jenis].n.toLowerCase()})`);
+  if (v("cerita")) l.push(v("cerita"));
+  if (v("kapan")) l.push("Dibutuhkan: " + v("kapan"));
+  if (v("dana")) l.push("Kisaran anggaran: " + v("dana"));
+  l.push("Boleh dibantu perkiraan harga dan waktunya?");
+  $("surat").textContent = l.join("\n\n");
+  if ($("kirim")) $("kirim").href = `mailto:${EMAIL}?subject=${encodeURIComponent("Proyek baru: " + ([...S.butuh].join(", ") || "tanya jasa"))}&body=${encodeURIComponent(l.join("\r\n\r\n"))}`;
+}
+if (EMAIL) {
+  $("act").insertAdjacentHTML("afterbegin", '<a class="btn" id="kirim" href="#">Buka di email</a>');
+  $("alamat").innerHTML = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+} else $("info").textContent = "Alamat email segera dipasang.";
+$("salin").onclick = async () => {
+  try { await navigator.clipboard.writeText($("surat").textContent); $("info").textContent = "Pesan tersalin" + (EMAIL ? `. Kirim ke ${EMAIL}` : ""); }
+  catch { getSelection().selectAllChildren($("surat")); $("info").textContent = "Teksnya sudah dipilih, tinggal salin."; }
+};
+
+pilihan($("jenis"), Object.entries(J).map(([k, j]) => [k, j.n]), v => v === S.jenis, v => { S.jenis = v; neon(true); demo(); surat(); });
+pilihan($("tahap"), TAHAP.map((t, i) => [i, t[0]]), v => +v === S.tahap, v => { S.tahap = +v; robot(); });
+pilihan($("butuh"), JASA.map(x => [x.n, x.n]), v => S.butuh.has(v), v => { S.butuh.has(v) ? S.butuh.delete(v) : S.butuh.add(v); surat(); });
+$("nama").oninput = () => { neon(); demo(); surat(); };
+$("nama").onchange = () => neon(true);
+$("form").oninput = surat; $("form").onsubmit = e => e.preventDefault();
+tabs(); neon(true); demo(); robot(); surat();
+document.fonts?.ready.then(() => neon());
+}
 </script>
 </body>
 </html>
