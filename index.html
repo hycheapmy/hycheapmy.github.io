@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HYCHEAP Jasa Digital</title>
 <meta name="description" content="Website, konten media sosial, spreadsheet, dan bot untuk usaha kecil sampai distributor. Coba contohnya langsung.">
@@ -10,16 +11,15 @@
 <meta property="og:title" content="HYCHEAP Jasa Digital">
 <meta property="og:description" content="Website, konten media sosial, spreadsheet, dan bot untuk usaha kecil sampai distributor. Coba contohnya langsung.">
 <meta property="og:url" content="https://hycheapmy.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 0H32V24L24 32H0V8z' fill='%2308070b'/%3E%3Cpath d='M10 7v18M22 7v18M10 16h12' stroke='%23ff2e63' stroke-width='3.4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="huruf/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="huruf/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="beranda">
 <header><div class="in">
   <a class="logo" href="./">HYCHEAP</a>
-  <nav aria-label="Navigasi utama"><a href="jasa.html">Jasa</a><a href="konten.html">Konten</a><a href="contoh.html">Contoh</a><a href="kontak.html">Kontak</a></nav>
+  <nav aria-label="Navigasi utama"><a href="jasa.html">Jasa</a><a href="konten.html">Konten</a><a href="cara-menghitung-laba-warung.html">Artikel</a><a href="kontak.html">Kontak</a></nav>
   <a class="btn" href="kontak.html">Mulai proyek</a>
 </div></header>
 <main>
@@ -28,7 +28,7 @@
   <p>Saya buatkan website, konten, spreadsheet, dan bot yang tetap melayani pelanggan saat kamu istirahat.</p></div>
   <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kios masa depan di jalan kota yang basah pada malam hari. Papan neonnya memakai nama usahamu dan pintunya tertulis tutup, sementara layar di sampingnya tetap menerima pesanan">
 <image id="kota" href="gambar/kota-warung.webp" width="1600" height="900"/>
-<g fill="none"><path class="lalu" d="M0 196H766" stroke="#fff1dd"/><path class="lalu" style="animation-duration:21s;animation-delay:-8s" d="M0 262H766" stroke="#ff7d8f"/><path class="lalu" style="animation-duration:12s;animation-delay:-5s" d="M1700 116H0" stroke="#fff1dd"/></g>
+<g fill="none"><path class="lalu" d="M0 196H766" stroke="#fff1dd"/><path class="lalu lalu2" d="M0 262H766" stroke="#ff7d8f"/><path class="lalu lalu3" d="M1700 116H0" stroke="#fff1dd"/></g>
 <g class="spanduk"><text class="sign sinar" x="1045" y="243">Warung Kita</text><text class="sign" id="sign" x="1045" y="243">Warung Kita</text></g>
 <text class="merah" x="1246" y="484" text-anchor="middle" font-size="19">Tutup</text>
 <g transform="translate(1398 328)"><rect class="cat" width="177" height="104"/><text id="hpnama" class="gelap" x="14" y="44">Warung Kita</text><rect x="14" y="62" width="58" height="26" rx="3" fill="#0a090e"/><text x="43" y="81" text-anchor="middle" font-size="16">Buka</text>
@@ -43,7 +43,16 @@
     <a class="btn" href="jasa.html">Lihat contoh untuk usahamu</a>
   </div>
 </div></section>
-<section><div class="in"><h2>Pilih yang sedang kamu butuhkan</h2><div class="galeri"><a href="jasa.html#web"><i><img src="gambar/website.webp" width="1200" height="900" alt="Laptop dan HP dari kaca hitam menampilkan web usaha" loading="lazy"></i><span><b>Website</b>Satu halaman yang rapi di HP dan komputer.</span></a><a href="konten.html"><i><img src="gambar/konten.webp" width="1200" height="900" alt="HP memutar video, dikelilingi panel kaca berisi unggahan" loading="lazy"></i><span><b>Konten media sosial</b>Carousel dan caption, tinggal kamu unggah.</span></a><a href="contoh.html"><i><img src="gambar/spreadsheet.webp" width="1200" height="900" alt="Grafik batang dari kaca emas dengan garis penjualan yang naik" loading="lazy"></i><span><b>Spreadsheet</b>Stok dan laba yang menghitung sendiri.</span></a><a href="jasa.html#bot"><i><img src="gambar/bot.webp" width="1200" height="900" alt="Robot krom dengan mata biru menyala dan balon pesan" loading="lazy"></i><span><b>Bot</b>Membalas pelanggan saat toko tutup.</span></a><a href="jasa.html#tulis"><i><img src="gambar/artikel.webp" width="1200" height="900" alt="Pena krom menulis di atas tablet hitam" loading="lazy"></i><span><b>Artikel</b>Deskripsi produk dan tulisan blog.</span></a></div></div></section>
+<section><div class="in"><h2>Pilih yang sedang kamu butuhkan</h2><div class="galeri"><a href="jasa.html#web"><i><img src="gambar/website.webp" width="1200" height="900" alt="Laptop dan HP dari kaca hitam menampilkan web usaha" loading="lazy"></i><span><b>Website</b>Satu halaman yang rapi di HP dan komputer.</span></a><a href="konten.html"><i><img src="gambar/konten.webp" width="1200" height="900" alt="HP memutar video, dikelilingi panel kaca berisi unggahan" loading="lazy"></i><span><b>Konten media sosial</b>Carousel dan caption, tinggal kamu unggah.</span></a><a href="jasa.html#sheet"><i><img src="gambar/spreadsheet.webp" width="1200" height="900" alt="Grafik batang dari kaca emas dengan garis penjualan yang naik" loading="lazy"></i><span><b>Spreadsheet</b>Stok dan laba yang menghitung sendiri.</span></a><a href="jasa.html#bot"><i><img src="gambar/bot.webp" width="1200" height="900" alt="Robot krom dengan mata biru menyala dan balon pesan" loading="lazy"></i><span><b>Bot</b>Membalas pelanggan saat toko tutup.</span></a><a href="jasa.html#tulis"><i><img src="gambar/artikel.webp" width="1200" height="900" alt="Pena krom menulis di atas tablet hitam" loading="lazy"></i><span><b>Artikel</b>Deskripsi produk dan tulisan blog.</span></a></div></div></section>
+<section id="kenapa"><div class="in kenapa">
+  <article class="biru"><img src="gambar/kenapa-website.webp" width="760" height="360" alt="" loading="lazy"><h2>Kenapa usahamu perlu website?</h2>
+    <p>Orang mencari dulu, baru membeli. Lebih dari 80% orang Indonesia sudah memakai internet. Pastikan usahamu yang mereka temukan.</p>
+    <ul><li><b>Selalu buka</b><span>Pelanggan bisa melihat produk, harga, dan alamatmu jam berapa pun.</span></li><li><b>Lebih dipercaya</b><span>Calon pembeli bisa mengecek siapa kamu sebelum mengirim uang.</span></li><li><b>Milikmu sendiri</b><span>Akun media sosial bisa sepi atau terblokir. Di website, kamu yang mengatur isinya.</span></li><li><b>Satu link untuk semua</b><span>Menu, lokasi, jam buka, dan cara pesan ada di satu tempat.</span></li></ul></article>
+  <article class="ungu"><img src="gambar/kenapa-otomatis.webp" width="760" height="360" alt="" loading="lazy"><h2>Kenapa mulai otomatisasi sekarang?</h2>
+    <p>Tenagamu terbatas, pekerjaan berulang tidak. Serahkan yang berulang ke sistem, supaya kamu bisa fokus ke pelanggan dan produk.</p>
+    <ul><li><b>Balasan lebih cepat</b><span>Bot menjawab pertanyaan yang sama setiap hari, juga saat toko tutup.</span></li><li><b>Salah hitung berkurang</b><span>Stok dan laba terhitung sendiri dari catatan penjualan.</span></li><li><b>Waktumu kembali</b><span>Rekap yang biasanya dikerjakan malam hari sudah siap saat toko tutup.</span></li><li><b>Mulai dari yang kecil</b><span>Pilih satu pekerjaan yang paling menyita waktu, lalu tambah pelan-pelan.</span></li></ul></article>
+  <a class="btn" href="kontak.html">Ceritakan usahamu</a>
+</div></section>
 <section id="cara-kerja"><div class="in">
   <h2>Dari obrolan sampai jadi</h2>
   <ol class="steps">
@@ -56,6 +65,6 @@
 <section class="ajak"><div class="in"><div><h2>Ceritakan kebutuhanmu</h2><p>Isi beberapa pertanyaan singkat, lalu pesannya tersusun sendiri dan siap dikirim lewat email.</p><a class="btn" href="kontak.html">Mulai proyek</a></div><img src="gambar/kontak.webp" width="1200" height="900" alt="" loading="lazy"></div></section>
 </main>
 <footer><div class="in"><span>HYCHEAP</span><span id="alamat"></span></div></footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

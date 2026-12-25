@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hubungi HYCHEAP</title>
 <meta name="description" content="Isi kebutuhanmu, pesannya tersusun otomatis dan siap dikirim lewat email.">
@@ -10,16 +11,15 @@
 <meta property="og:title" content="Hubungi HYCHEAP">
 <meta property="og:description" content="Isi kebutuhanmu, pesannya tersusun otomatis dan siap dikirim lewat email.">
 <meta property="og:url" content="https://hycheapmy.github.io/kontak.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 0H32V24L24 32H0V8z' fill='%2308070b'/%3E%3Cpath d='M10 7v18M22 7v18M10 16h12' stroke='%23ff2e63' stroke-width='3.4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="huruf/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="huruf/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="kontak">
 <header><div class="in">
   <a class="logo" href="./">HYCHEAP</a>
-  <nav aria-label="Navigasi utama"><a href="jasa.html">Jasa</a><a href="konten.html">Konten</a><a href="contoh.html">Contoh</a><a href="kontak.html" aria-current="page">Kontak</a></nav>
+  <nav aria-label="Navigasi utama"><a href="jasa.html">Jasa</a><a href="konten.html">Konten</a><a href="cara-menghitung-laba-warung.html">Artikel</a><a href="kontak.html" aria-current="page">Kontak</a></nav>
   <a class="btn" href="kontak.html">Mulai proyek</a>
 </div></header>
 <main>
@@ -27,8 +27,8 @@
   <div class="brief">
     <form id="form"><fieldset><legend>Butuh apa?</legend><div class="pick" id="butuh"></div></fieldset>
       <div><label for="nama">Nama usaha</label><input id="nama" maxlength="20" autocomplete="organization"></div>
-      <div><label for="cerita">Ceritakan singkat</label><textarea id="cerita" placeholder="Misalnya: mau web satu halaman untuk menampilkan menu dan lokasi"></textarea></div>
-      <div class="two"><div><label for="kapan">Dibutuhkan kapan</label><input id="kapan" placeholder="Misalnya: bulan depan"></div><div><label for="dana">Kisaran anggaran</label><input id="dana" placeholder="Boleh dikosongkan"></div></div>
+      <div><label for="cerita">Ceritakan singkat</label><textarea id="cerita" maxlength="1200" placeholder="Misalnya: mau web satu halaman untuk menampilkan menu dan lokasi"></textarea></div>
+      <div class="two"><div><label for="kapan">Dibutuhkan kapan</label><input id="kapan" maxlength="80" placeholder="Misalnya: bulan depan"></div><div><label for="dana">Kisaran anggaran</label><input id="dana" maxlength="80" placeholder="Boleh dikosongkan"></div></div>
     </form>
     <div class="kirim"><div class="letter"><pre id="surat"></pre></div><div class="act" id="act"><button class="btn line" type="button" id="salin">Salin pesan</button><span id="info" role="status" class="note"></span></div></div>
   </div>
@@ -41,6 +41,6 @@
 </div></div></section>
 </main>
 <footer><div class="in"><span>HYCHEAP</span><span id="alamat"></span></div></footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
