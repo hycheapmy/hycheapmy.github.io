@@ -43,7 +43,7 @@ const TEMA = { Neon: ["#0b0a12", "#f3eff7"], Hangat: ["#ffc04d", "#0a090e"], Ber
 const S = { nama: "", jenis: "warung", jasa: "web", gaya: "Santai", tema: "Neon", butuh: new Set(["Website"]) };
 /* HARGA: ubah di sini. Halaman paket.html dan kontak.html juga menuliskan harga paket di teksnya. */
 const HARGA = { web: [["Tidak", 0], ["1 halaman", 750000], ["Sampai 5 halaman", 1500000]], sheet: [["Tidak", 0], ["Sederhana", 250000], ["Dengan laporan otomatis", 500000]], bot: [["Tidak", 0], ["Ya", 600000]], konten: 75000, empat: 280000, tulis: 75000 };
-const PAKET = { buka: ["Website", "Saya tertarik paket Buka, website satu halaman (Rp750.000)."], ramai: ["Website", "Saya tertarik paket Ramai, website sampai 5 halaman (Rp1.500.000)."], rutin: ["Konten media sosial", "Saya tertarik paket Rutin, 6 carousel per bulan (Rp400.000)."] };
+const PAKET = { ramadan: ["Website", "Saya tertarik paket Ramadan, website satu halaman untuk menerima pesanan Ramadan (Rp750.000)."], buka: ["Website", "Saya tertarik paket Buka, website satu halaman (Rp750.000)."], ramai: ["Website", "Saya tertarik paket Ramai, website sampai 5 halaman (Rp1.500.000)."], rutin: ["Konten media sosial", "Saya tertarik paket Rutin, 6 carousel per bulan (Rp400.000)."] };
 /* h = [web, konten, tulis, sheet, bot] */
 const rinci = h => [["Website", HARGA.web[h[0]][0].toLowerCase(), HARGA.web[h[0]][1]], ["Konten media sosial", h[1] + " carousel", Math.floor(h[1] / 4) * HARGA.empat + h[1] % 4 * HARGA.konten], ["Artikel dan tulisan", h[2] + " artikel", h[2] * HARGA.tulis], ["Spreadsheet dan tracker", HARGA.sheet[h[3]][0].toLowerCase(), HARGA.sheet[h[3]][1]], ["Bot dan automasi", "bot Telegram", HARGA.bot[h[4]][1]]].filter(x => x[2]);
 let obrol = [];
