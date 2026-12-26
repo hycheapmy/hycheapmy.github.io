@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo web laundry: Bersih Wangi</title>
+<meta name="description" content="Demo web laundry buatan HYCHEAP. Bersih Wangi usaha rekaan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3fb8">
+<link rel="canonical" href="https://hycheapmy.github.io/demo-laundry.html">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="huruf/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=5">
+</head>
+<body class="laundry">
+<aside class="pita" aria-label="Keterangan demo"><div class="in"><p><b>Demo buatan HYCHEAP.</b> <span id="ket"></span></p><div class="coba"><label for="nama">Pakai nama usahamu</label><input id="nama" maxlength="20" autocomplete="off"></div><a href="paket.html">Mau web seperti ini</a></div></aside>
+<header><div class="in"><a class="merk nm" href="#atas"></a><nav aria-label="Menu halaman"><a href="#harga">Harga</a><a href="#jemput">Jemput</a><a href="#tanya">Tanya</a></nav></div></header>
+<main id="atas">
+<section class="buka"><img src="gambar/demo-handuk.webp" width="1400" height="1166" alt="Tumpukan handuk putih, biru, dan kuning dikelilingi gelembung sabun"><div class="in"><div><p class="jam" id="jam" data-buka="8" data-tutup="20"></p><h1>Masuk kotor, pulang wangi</h1><p>Cuci, setrika, lipat, lalu kami antar lagi ke rumahmu.</p>
+<p class="aksi"><a class="tb" href="#fongkos">Hitung ongkos</a></p></div></div></section>
+<section id="harga"><div class="in"><form class="ongkos" id="fongkos"><div><h2>Hitung ongkos</h2><label for="kg">Berat cucian <output id="okg"></output></label><input type="range" id="kg" min="2" max="20" value="5"></div><div><div class="saring" id="jenisCuci" role="group" aria-label="Jenis cucian"></div><label class="cek"><input type="checkbox" id="kilat"> Selesai hari itu juga, tambah Rp5.000 per kg</label></div><div><p class="hasil"><b id="ongkos"></b><span id="kelar"></span></p><button class="tb">Jemput cucian saya</button></div></form><h2>Harga</h2><ul class="tarif"><li><b>Cuci setrika</b><span>Rp8.000 per kg</span><small>Minimal 2 kg, selesai 2 hari</small></li><li><b>Setrika saja</b><span>Rp5.000 per kg</span><small>Minimal 2 kg, selesai 1 hari</small></li><li><b>Selimut atau bed cover</b><span>Rp25.000 per lembar</span><small>Selesai 3 hari</small></li><li><b>Sepatu</b><span>Rp30.000 per pasang</span><small>Selesai 3 hari</small></li></ul></div></section>
+<section id="jemput"><div class="in dua"><div class="peta"><svg viewBox="0 0 640 420" role="img" aria-label="Peta contoh: usaha berada di sudut Jalan Contoh dan Jalan Misal"><rect width="640" height="420" class="p0"/><g class="p1"><path d="M0 0h190v120H0zM250 0h180v120H250zM490 0h150v120H490zM0 180h190v110H0zM250 180h180v110H250zM490 180h150v110H490zM0 350h190v70H0zM250 350h180v70H250zM490 350h150v70H490z"/></g><path class="p2" d="M18 196h96v78H18zM506 14h118v54H506z"/><path class="p3" d="M0 344C160 330 210 318 330 322S560 306 640 296"/><text x="20" y="157">Jalan Contoh</text><text x="-405" y="225" transform="rotate(-90)">Jalan Misal</text><path class="pin" d="M250 186c-26-32-36-46-36-62a36 36 0 0 1 72 0c0 16-10 30-36 62z"/><circle cx="250" cy="123" r="13" class="p0"/></svg></div><div><h2>Kami jemput sampai 3 km</h2><ol class="alur"><li><b>Pilih jam</b>Jemput pagi atau sore, setiap hari.</li><li><b>Kami timbang di depanmu</b>Beratnya langsung kami kirim lewat pesan.</li><li><b>Kami antar lagi</b>Bayar saat cucian sampai.</li></ol><p class="kecil">Alamat dan jarak rekaan.</p></div></div></section>
+<section id="tanya"><div class="in dua"><h2>Yang sering ditanya</h2><div><details open><summary>Baju saya dicampur dengan orang lain?</summary><p>Tidak. Satu mesin untuk satu pelanggan.</p></details><details><summary>Kalau ada yang luntur atau hilang?</summary><p>Beri tahu kami paling lambat 1 hari setelah cucian diterima, lalu kami cek bersama.</p></details><details><summary>Bisa pilih pewangi?</summary><p>Bisa. Ada segar, lembut, atau tanpa pewangi.</p></details></div></div></section>
+</main>
+<dialog id="pesan" aria-labelledby="jpesan"><h2 id="jpesan">Pesanmu sudah tersusun</h2><pre id="isi"></pre><p class="kecil">Ini demo, jadi pesannya tidak dikirim. Di web aslimu, tombol ini membuka WhatsApp dengan pesan yang sama.</p><div class="aksi"><button type="button" class="tb" id="salin">Salin pesan</button><button type="button" class="tb kosong" id="tutup">Tutup</button></div><p id="info" role="status" class="kecil"></p></dialog>
+<footer><div class="in"><span><b class="nm"></b>. Layanan dan harga di halaman ini contoh</span><a href="./">Dibuat oleh HYCHEAP</a></div></footer>
+<script src="demo.js?v=5"></script>
+</body>
+</html>

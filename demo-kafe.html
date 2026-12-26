@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo web kafe: Kopi Sudut</title>
+<meta name="description" content="Demo web kafe buatan HYCHEAP. Kopi Sudut usaha rekaan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c3b2e">
+<link rel="canonical" href="https://hycheapmy.github.io/demo-kafe.html">
+<link rel="icon" href="gambar/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="huruf/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css?v=5">
+</head>
+<body class="kafe">
+<aside class="pita" aria-label="Keterangan demo"><div class="in"><p><b>Demo buatan HYCHEAP.</b> <span id="ket"></span></p><div class="coba"><label for="nama">Pakai nama usahamu</label><input id="nama" maxlength="20" autocomplete="off"></div><a href="paket.html">Mau web seperti ini</a></div></aside>
+<header><div class="in"><a class="merk nm" href="#atas"></a><nav aria-label="Menu halaman"><a href="#menu">Menu</a><a href="#meja">Pesan meja</a><a href="#lokasi">Lokasi</a></nav></div></header>
+<main id="atas">
+<section class="buka"><img src="gambar/demo-es-kopi.webp" width="1400" height="1166" alt="Segelas es kopi susu gula aren dan secangkir espreso di atas ubin hijau putih"><div class="in"><div><p class="jam" id="jam" data-buka="9" data-tutup="23"></p><h1>Duduk di sudut, pulang agak malam</h1><p>Kopi susu gula aren, kursi yang empuk, dan colokan di tiap meja.</p><p class="aksi"><a class="tb" href="#menu">Pilih menu</a><a class="tb kosong" href="#meja">Pesan meja</a></p></div></div></section>
+<section id="menu"><div class="in"><div class="judul"><h2>Menu</h2><div class="saring" id="saring" role="group" aria-label="Saring menu"></div></div><ul class="menu" id="daftar"></ul></div></section>
+<section id="meja"><div class="in dua"><div><h2>Pesan meja</h2><p>Meja kami simpan sampai 15 menit dari jam datang.</p></div><form id="fmeja"><label>Tanggal<input type="date" name="tgl" required></label><label>Jam datang<select name="jam"></select></label><label>Jumlah orang<select name="org"></select></label><label>Atas nama<input name="nama" maxlength="40" autocomplete="name" required></label><button class="tb">Susun pesan</button></form></div></section>
+<section id="lokasi"><div class="in dua"><div class="peta"><svg viewBox="0 0 640 420" role="img" aria-label="Peta contoh: usaha berada di sudut Jalan Contoh dan Jalan Misal"><rect width="640" height="420" class="p0"/><g class="p1"><path d="M0 0h190v120H0zM250 0h180v120H250zM490 0h150v120H490zM0 180h190v110H0zM250 180h180v110H250zM490 180h150v110H490zM0 350h190v70H0zM250 350h180v70H250zM490 350h150v70H490z"/></g><path class="p2" d="M18 196h96v78H18zM506 14h118v54H506z"/><path class="p3" d="M0 344C160 330 210 318 330 322S560 306 640 296"/><text x="20" y="157">Jalan Contoh</text><text x="-405" y="225" transform="rotate(-90)">Jalan Misal</text><path class="pin" d="M250 186c-26-32-36-46-36-62a36 36 0 0 1 72 0c0 16-10 30-36 62z"/><circle cx="250" cy="123" r="13" class="p0"/></svg></div><div><h2>Sudut Jalan Contoh dan Jalan Misal</h2><dl><div><dt>Setiap hari</dt><dd>09.00 sampai 23.00</dd></div><div><dt>Parkir</dt><dd>Motor dan 4 mobil</dd></div></dl><p class="kecil">Alamat rekaan. Di web aslimu, bagian ini membuka Google Maps.</p></div></div></section>
+</main>
+<div class="keranjang" id="keranjang" hidden><div class="in"><span><b id="kjml"></b><span id="ktot"></span></span><button type="button" class="tb" id="kirim">Kirim pesanan</button></div></div>
+<dialog id="pesan" aria-labelledby="jpesan"><h2 id="jpesan">Pesanmu sudah tersusun</h2><pre id="isi"></pre><p class="kecil">Ini demo, jadi pesannya tidak dikirim. Di web aslimu, tombol ini membuka WhatsApp dengan pesan yang sama.</p><div class="aksi"><button type="button" class="tb" id="salin">Salin pesan</button><button type="button" class="tb kosong" id="tutup">Tutup</button></div><p id="info" role="status" class="kecil"></p></dialog>
+<footer><div class="in"><span><b class="nm"></b>. Menu dan harga di halaman ini contoh</span><a href="./">Dibuat oleh HYCHEAP</a></div></footer>
+<script src="demo.js?v=5"></script>
+</body>
+</html>
